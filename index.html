@@ -140,7 +140,7 @@ section{padding:110px 0}
 #feed .txt{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 #feed time{font-size:11.5px;color:#7f93b4}
 .tag{font-size:11px;font-weight:700;text-align:center;padding:4px 0;border-radius:6px;color:var(--mid)}
-.t0,.t1,.t2,.t3,.t4{background:var(--gold)}
+.t0{background:var(--gold)}.t1{background:var(--teal)}.t2{background:var(--sky)}
 @keyframes feedIn{from{opacity:0;transform:translateY(10px)}}
 
 /* ---------- Possibilities, connected ---------- */
@@ -491,6 +491,14 @@ footer a:hover{color:var(--gold-hi)}
   .foot>div:first-child{grid-column:1/-1}
   .dial{left:12px;bottom:12px;width:48px;height:48px;font-size:11px}
 }
+/* ---------- Full-bleed hero ---------- */
+.hero,.hero[class]{padding:0}
+.hero>.wrap{max-width:none;padding:0}
+.hero-card{border-radius:0;border:0;box-shadow:none;min-height:100vh;min-height:100svh;padding:calc(var(--navh) + 60px) max(5vw,24px) 90px calc(max(24px,(100vw - var(--wrap)) / 2 + 24px))}
+.ops{right:max(24px,(100vw - var(--wrap)) / 2 + 24px);bottom:40px}
+@media(max-width:1000px){.hero-card{padding:calc(var(--navh) + 48px) 28px 240px}.ops{right:20px;left:auto;bottom:20px}}
+@media(max-width:600px){.hero{padding:0}.hero-card{padding:calc(var(--navh) + 36px) 20px 250px;border-radius:0}.ops{left:12px;right:12px;bottom:12px}}
+
 </style>
 </head>
 <body id="top">
@@ -520,9 +528,7 @@ footer a:hover{color:var(--gold-hi)}
           <video id="heroVideo" class="on" autoplay muted playsinline preload="auto" poster="assets/kaiteq-hero.jpg">
             <source src="assets/kaiteq-hero.mp4" type="video/mp4">
           </video>
-          <video id="heroVideo2" muted playsinline preload="none">
-            <source src="assets/kaiteq-hero-2.mp4" type="video/mp4">
-          </video>
+          <img class="scene-still" id="designStill" src="assets/kaiteq-design.jpg" alt="" loading="lazy">
           <img class="scene-still" id="supportStill" src="assets/kaiteq-support.jpg" alt="" loading="lazy">
           <!-- Drop assets/kaiteq-hero-3.mp4 (support scene) and it replaces the still automatically -->
           <video id="heroVideo3" muted playsinline preload="none">
@@ -995,22 +1001,22 @@ footer a:hover{color:var(--gold-hi)}
   // ---------- Hero: live operations feed ----------
   const feed = $('#feed'), countEl = $('#count');
   const ops = [
-    ['Sales', 0, 'Website lead scored 86 and routed to Sarah'],
-    ['Finance', 1, '142 bank transactions reconciled in Xero'],
-    ['Ops', 2, 'Stock below reorder level, purchase order raised'],
-    ['Support', 3, 'Ticket triaged, draft reply ready for review'],
-    ['Reports', 4, 'Monday board pack built from 4 systems'],
-    ['People', 2, 'New starter accounts set up in Google Workspace'],
-    ['Finance', 1, '3 overdue invoices chased politely'],
-    ['Sales', 0, 'Proposal sent for e-signature to Fern & Co'],
-    ['Data', 4, 'CRM and accounts synced, 0 conflicts'],
-    ['Compliance', 3, 'Contract renewal flagged 30 days ahead'],
-    ['Support', 3, 'After-hours enquiry answered in 40 seconds'],
-    ['Ops', 2, 'Engineer rota published to 12 phones']
+    ['Support', 'Ticket triaged, draft reply ready for review'],
+    ['Finance', '142 bank transactions reconciled in Xero'],
+    ['Ops', 'Stock below reorder level, purchase order raised'],
+    ['Sales', 'Website lead scored 86 and routed to Sarah'],
+    ['Reports', 'Monday board pack built from 4 systems'],
+    ['People', 'New starter accounts set up in Google Workspace'],
+    ['Support', 'After-hours enquiry answered in 40 seconds'],
+    ['Finance', '3 overdue invoices chased politely'],
+    ['Data', 'CRM and accounts synced, 0 conflicts'],
+    ['Sales', 'Proposal sent for e-signature to Fern & Co'],
+    ['Compliance', 'Contract renewal flagged 30 days ahead'],
+    ['Ops', 'Engineer rota published to 12 phones']
   ];
   let oi = 0, count = 1240;
   function pushOp() {
-    const [tag, c, txt] = ops[oi++ % ops.length], d = new Date();
+    const c = oi % 3, [tag, txt] = ops[oi++ % ops.length], d = new Date();
     const li = document.createElement('li');
     li.innerHTML = '<span class="tag t' + c + '"></span><span class="txt"></span><time>' + pad(d.getHours()) + ':' + pad(d.getMinutes()) + '</time>';
     li.children[0].textContent = tag; li.children[1].textContent = txt;
@@ -1212,7 +1218,7 @@ footer a:hover{color:var(--gold-hi)}
   } else playV(0);
   // ---------- Hero: the whole process as a story (Talk > Design > Build > Launch > Support) ----------
   {
-    const hv1 = $('#heroVideo'), hv2 = $('#heroVideo2'), hv3 = $('#heroVideo3'), opsCard = $('.ops');
+    const hv1 = $('#heroVideo'), hv3 = $('#heroVideo3'), opsCard = $('.ops');
     const chips = $$('#chapters li'), FADE = 1400;
     const wide = () => window.innerWidth > 1000;
     const play = v => { const p = v.play(); if (p && p.catch) p.catch(() => {}); };
@@ -1222,7 +1228,7 @@ footer a:hover{color:var(--gold-hi)}
 
     const SCENES = [
       { c: 'talk', kind: 'video', el: hv1, ops: true },
-      { c: 'design', kind: 'video', el: hv2, hold: 1500 },
+      { c: 'design', kind: 'still', el: $('#designStill') },
       { c: 'support', kind: 'still', el: $('#supportStill'), alt: hv3, ops: true }
     ];
     let idx = 0, timer = null;
@@ -1248,7 +1254,7 @@ footer a:hover{color:var(--gold-hi)}
       s.el.classList.add('on');
       opsCard.classList.toggle('away', !s.ops);
       syncChips(s.c);
-      [hv1, hv2, hv3].forEach(v => { if (v !== s.el) setTimeout(() => { if (!v.classList.contains('on')) v.pause(); }, FADE + 100); });
+      [hv1, hv3].forEach(v => { if (v !== s.el) setTimeout(() => { if (!v.classList.contains('on')) v.pause(); }, FADE + 100); });
       if (s.kind === 'video') {
         const v = s.el; v.preload = 'auto'; v.currentTime = 0; play(v);
         const start = () => setChipDur(((v.duration || 8) * 1000) + (s.hold || 0));
@@ -1270,7 +1276,6 @@ footer a:hover{color:var(--gold-hi)}
     }
     if (reduce) { hv1.pause(); syncChips('talk'); chips.forEach(c => c.classList.remove('on')); }
     else {
-      hv2.addEventListener('error', () => { SCENES[1].optional = true; }, true);
       if (hv1.readyState >= 1) go(0); else hv1.addEventListener('loadedmetadata', () => go(0), { once: true });
       setTimeout(() => { if (hv3.preload === 'none') { hv3.preload = 'metadata'; hv3.load(); } }, 2500);
       hv3.addEventListener('loadedmetadata', () => syncChips(SCENES[idx].c));

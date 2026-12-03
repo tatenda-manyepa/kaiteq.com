@@ -96,7 +96,7 @@ section{padding:110px 0}
 .hero{padding:calc(var(--navh) + 18px) 0 0}
 .hero-card{position:relative;overflow:hidden;color:#fff;border-radius:24px;padding:96px 64px 96px;min-height:700px;display:flex;align-items:center;background:var(--mid);box-shadow:0 40px 90px -40px rgba(11,22,48,.7);border:1px solid rgba(255,255,255,.08)}
 .hero-media{position:absolute;inset:0;overflow:hidden;z-index:0}
-.hero-media video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:70% 50%;opacity:0;transition:opacity 1.4s ease;animation:drift 28s ease-in-out infinite alternate}
+.hero-media video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:72% 50%;opacity:0;transition:opacity 1.4s ease}
 .hero-media video.on{opacity:1}
 @keyframes drift{from{transform:scale(1)}to{transform:scale(1.04)}}
 .hero-card::before{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:
@@ -110,8 +110,6 @@ section{padding:110px 0}
 /* Live operations feed */
 .ops{position:absolute;z-index:2;right:28px;bottom:28px;width:min(430px,calc(100% - 56px));border-radius:18px;padding:16px 18px 10px;background:rgba(11,22,48,.6)}
 .ops{transition:opacity .9s ease,transform .9s ease}
-.chap-cap{margin-top:16px;font-size:15px;color:#c5d0e0;min-height:1.6em;transition:opacity .35s ease,transform .35s ease}
-.chap-cap.swap{opacity:0;transform:translateY(4px)}
 .ops.ops-mini{position:absolute;z-index:9;left:16px;right:16px;bottom:14px;width:auto;padding:12px 14px 6px;border-radius:14px;background:rgba(11,22,48,.92);border:1px solid rgba(255,255,255,.1);color:#fff}
 .ops-mini .ops-head{font-size:12px;padding-bottom:8px}
 .ops-mini #feed{height:76px}
@@ -474,6 +472,26 @@ footer a:hover{color:var(--gold-hi)}
 .hero-card{border-radius:0;border:0;box-shadow:none;min-height:100vh;min-height:100svh;padding:calc(var(--navh) + 60px) max(5vw,24px) 90px calc(max(24px,(100vw - var(--wrap)) / 2 + 24px))}
 @media(max-width:1000px){.hero-card{padding:calc(var(--navh) + 48px) 28px 80px}}
 @media(max-width:600px){.hero{padding:0}.hero-card{padding:calc(var(--navh) + 36px) 20px 64px;border-radius:0}}
+
+/* ---------- Video framing ---------- */
+/* Desktop: the hero keeps the film's 16:9 shape, so nothing important is cropped; never taller than the screen */
+.hero-card{min-height:0;height:min(100svh,56.25vw);max-height:1080px;min-height:620px}
+/* Tablets and phones: the film sits as a clean 16:9 band at the top, text below on navy */
+@media(max-width:1000px){
+  .hero-card{display:block;height:auto;min-height:0;padding:var(--navh) 0 48px}
+  .hero-card::before{display:none}
+  .hero-media{position:relative;inset:auto;aspect-ratio:16/9;width:100%}
+  .hero-media::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(11,22,48,.15) 60%,var(--mid))}
+  .hero-media video{object-position:center}
+  .hero-copy{padding:8px 28px 0;max-width:none}
+}
+@media(max-width:600px){.hero-copy{padding:4px 20px 0}}
+/* BoshUp! card: film as a 16:9 band on stacked layouts */
+@media(max-width:1000px){
+  .product-bg{position:relative;inset:auto;aspect-ratio:16/9;grid-row:1}
+  .product-bg video{object-position:center}
+  .product-bg::after{background:linear-gradient(180deg,transparent 55%,#0d213d)}
+}
 </style>
 </head>
 <body id="top">
@@ -501,7 +519,7 @@ footer a:hover{color:var(--gold-hi)}
         <div class="hero-media" aria-hidden="true">
           <!-- One continuous film: Listen > Design > Build > Celebrate, crossfaded and looping seamlessly -->
           <video id="heroVideo" class="on" autoplay muted loop playsinline preload="auto" poster="assets/kaiteq-story.jpg">
-            <source src="assets/kaiteq-story.mp4" type="video/mp4">
+            <source src="assets/kaiteq-story.mp4" data-hd="assets/kaiteq-story-1080.mp4" type="video/mp4">
           </video>
         </div>
         <div class="hero-copy">
@@ -519,7 +537,6 @@ footer a:hover{color:var(--gold-hi)}
             <li data-c="build"><b>Build</b><span></span></li>
             <li data-c="celebrate"><b>Celebrate</b><span></span></li>
           </ol>
-          <p class="chap-cap" id="chapCap" aria-live="off">He tells us what's slowing his business down.</p>
         </div>
       </div>
     </div>
@@ -1185,7 +1202,8 @@ footer a:hover{color:var(--gold-hi)}
   } else playV(0);
   // ---------- Hero: one film, chapters follow the video's own clock ----------
   {
-    const hv = $('#heroVideo'), cap = $('#chapCap'), chips = $$('#chapters li');
+    const hv = $('#heroVideo'), chips = $$('#chapters li');
+    { const src = hv.querySelector('source'); if (window.innerWidth * (window.devicePixelRatio || 1) > 1500 && window.innerWidth > 1000) { src.src = src.dataset.hd; hv.load(); } }
     // chapter start times (seconds) inside kaiteq-story.mp4, and whether the ops card shows
     const CH = [
       { c: 'listen', t: 0, cap: "He tells us what's slowing his business down." },
@@ -1206,7 +1224,6 @@ footer a:hover{color:var(--gold-hi)}
           const b = ch.querySelector('span'); b.style.animation = 'none'; b.offsetWidth; b.style.animation = '';
         }
       });
-      cap.classList.add('swap'); setTimeout(() => { cap.textContent = CH[i].cap; cap.classList.remove('swap'); }, 350);
     }
     function sync() {
       const t = hv.currentTime; let i = 0;

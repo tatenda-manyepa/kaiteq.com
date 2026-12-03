@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+Disallow: /index1.html
+Disallow: /index2.html
+
+Sitemap: https://kai-teq.com/sitemap.xml

@@ -14,7 +14,7 @@
 /*
   VOICE   calm, assured, corporate with a quiet futuristic edge
   IDEA    a control room: glass panels over a live network of automations
-  PICTURE hero video/photo + live ops feed; "possibilities" stage that plays Connect > Automate > Results > Way forward
+  PICTURE hero film (Listen > Design > Build > Celebrate) with captions; "possibilities" stage: Connect > Automate > Results > Way forward
   COLOUR  midnight navy, rich solid amber, mist
   TYPE    Bricolage Grotesque for the KAI-TEQ wordmark only, Manrope headings, Inter body
 */
@@ -76,12 +76,10 @@ h1,h2,h3{font-family:var(--display);font-weight:700;letter-spacing:-.025em;line-
 .sec-head h2{font-size:clamp(32px,3.6vw,48px);margin:18px 0 16px}
 .sec-head p{font-size:18px;color:var(--steel)}
 section{padding:110px 0}
-
 /* ---------- Wordmark: the trademark Q ---------- */
 .logo{font-family:var(--mark);font-weight:800;font-size:32px;letter-spacing:-.04em;line-height:.95;text-decoration:none;color:var(--ink);display:inline-block}
 .logo b{color:var(--gold);font-weight:800}
 .logo small{display:block;font-family:var(--body);font-size:9px;letter-spacing:.24em;font-weight:600;color:var(--steel);margin-top:6px}
-
 /* ---------- Header: full width, hides on scroll down ---------- */
 .nav{position:fixed;top:0;left:0;right:0;z-index:60;height:var(--navh);background:rgba(255,255,255,.82);backdrop-filter:var(--blur);-webkit-backdrop-filter:var(--blur);border-bottom:1px solid rgba(15,27,50,.07);transition:transform .35s ease,box-shadow .35s ease}
 .nav.hide{transform:translateY(-100%)}
@@ -94,14 +92,13 @@ section{padding:110px 0}
 .nav-links .btn-ink,.nav-links .btn-ink:hover{color:#fff}
 .menu-btn{display:none;background:none;border:0;width:44px;height:44px;cursor:pointer}
 .menu-btn span{display:block;width:22px;height:2px;background:var(--ink);margin:5px auto;border-radius:2px}
-
 /* ---------- Hero ---------- */
 .hero{padding:calc(var(--navh) + 18px) 0 0}
 .hero-card{position:relative;overflow:hidden;color:#fff;border-radius:24px;padding:96px 64px 96px;min-height:700px;display:flex;align-items:center;background:var(--mid);box-shadow:0 40px 90px -40px rgba(11,22,48,.7);border:1px solid rgba(255,255,255,.08)}
 .hero-media{position:absolute;inset:0;overflow:hidden;z-index:0}
 .hero-media video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:70% 50%;opacity:0;transition:opacity 1.4s ease;animation:drift 28s ease-in-out infinite alternate}
 .hero-media video.on{opacity:1}
-@keyframes drift{from{transform:scale(1.02)}to{transform:scale(1.1) translateX(-1.5%)}}
+@keyframes drift{from{transform:scale(1)}to{transform:scale(1.04)}}
 .hero-card::before{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:
   linear-gradient(90deg,rgba(11,22,48,.97) 0%,rgba(11,22,48,.92) 34%,rgba(11,22,48,.62) 60%,rgba(11,22,48,.3) 100%),
   linear-gradient(0deg,rgba(11,22,48,.75),transparent 45%)}
@@ -110,15 +107,15 @@ section{padding:110px 0}
 .hero h1 em{font-style:normal;color:var(--gold)}
 .hero p.lead{font-size:18px;color:var(--mist-txt);max-width:540px}
 .hero-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:34px}
-.hero-ticks{display:flex;flex-wrap:wrap;gap:8px 20px;margin-top:34px;padding-top:24px;border-top:1px solid rgba(255,255,255,.1);list-style:none}
-.hero-ticks li{font-size:14px;color:#c5d0e0;display:flex;align-items:center;gap:9px}
-.hero-ticks li::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--gold)}
 /* Live operations feed */
 .ops{position:absolute;z-index:2;right:28px;bottom:28px;width:min(430px,calc(100% - 56px));border-radius:18px;padding:16px 18px 10px;background:rgba(11,22,48,.6)}
 .ops{transition:opacity .9s ease,transform .9s ease}
-.scene-still{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:70% 50%;opacity:0;transition:opacity 1.4s ease;transform:scale(1.02)}
-.scene-still.on{opacity:1;animation:stillPush 9s ease-out forwards}
-@keyframes stillPush{from{transform:scale(1.02)}to{transform:scale(1.09) translateX(-1.2%)}}
+.chap-cap{margin-top:16px;font-size:15px;color:#c5d0e0;min-height:1.6em;transition:opacity .35s ease,transform .35s ease}
+.chap-cap.swap{opacity:0;transform:translateY(4px)}
+.ops.ops-mini{position:absolute;z-index:9;left:16px;right:16px;bottom:14px;width:auto;padding:12px 14px 6px;border-radius:14px;background:rgba(11,22,48,.92);border:1px solid rgba(255,255,255,.1);color:#fff}
+.ops-mini .ops-head{font-size:12px;padding-bottom:8px}
+.ops-mini #feed{height:76px}
+.ops-mini #feed li{padding:7px 0;font-size:12.5px}
 .chapters{list-style:none;display:flex;flex-wrap:wrap;gap:8px;margin-top:34px;padding-top:24px;border-top:1px solid rgba(255,255,255,.1)}
 .chapters li{position:relative;overflow:hidden;padding:7px 14px 9px;border-radius:999px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);font-size:13px;color:#aebcd2;transition:background .5s,color .5s,border-color .5s}
 .chapters li b{font-weight:600}
@@ -128,7 +125,6 @@ section{padding:110px 0}
 .chapters li.done{color:#dbe3ee}
 .chapters li.done::before{content:"✓ ";color:var(--gold)}
 .chapters li.hidden{display:none}
-
 .ops.away{opacity:0;transform:translateY(12px);pointer-events:none}
 .ops-head{display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:13px;color:var(--mist-txt);padding-bottom:10px;border-bottom:1px solid rgba(255,255,255,.08)}
 .live{display:inline-flex;align-items:center;gap:8px;color:#e3e9f3;font-weight:600}
@@ -142,7 +138,6 @@ section{padding:110px 0}
 .tag{font-size:11px;font-weight:700;text-align:center;padding:4px 0;border-radius:6px;color:var(--mid)}
 .t0{background:var(--gold)}.t1{background:var(--teal)}.t2{background:var(--sky)}
 @keyframes feedIn{from{opacity:0;transform:translateY(10px)}}
-
 /* ---------- Possibilities, connected ---------- */
 .poss{display:grid;grid-template-columns:.85fr 1.15fr;gap:56px;align-items:center}
 .poss-copy .sec-head{margin-bottom:34px}
@@ -200,10 +195,6 @@ section{padding:110px 0}
 .orb.o-w{background:rgba(255,255,255,.85);border:1px solid #fff}.orb.o-w svg{stroke:var(--mid)}
 .orb .done{position:absolute;right:-6px;top:-6px;width:20px;height:20px;border-radius:50%;background:#14806f;color:#fff;font-size:11px;font-weight:700;display:grid;place-items:center;opacity:0;transform:scale(.4);transition:opacity .3s,transform .3s}
 .orb.hit .done{opacity:1;transform:none}
-.bot-status{position:absolute;left:50%;bottom:-2px;transform:translateX(-50%);display:inline-flex;align-items:center;gap:10px;padding:9px 16px;border-radius:999px;font-size:13.5px;font-weight:600;color:var(--ink);white-space:nowrap;z-index:9}
-.bot-status i{width:8px;height:8px;border-radius:50%;background:var(--gold);box-shadow:0 0 10px var(--gold);animation:blink 1.2s infinite}
-.flow-foot{position:absolute;left:26px;right:26px;bottom:20px;display:flex;justify-content:space-between;gap:12px;font-size:13px;color:var(--steel)}
-.flow-foot b{color:var(--ink)}
 /* scene 3: results */
 .kpis{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 .kpi{border-radius:14px;padding:16px 18px}
@@ -212,9 +203,6 @@ section{padding:110px 0}
 .kpi em{font-style:normal;font-size:12.5px;font-weight:600;color:#14806f;white-space:nowrap}
 .chart{margin-top:12px;border-radius:14px;padding:16px 18px}
 .chart-top{display:flex;justify-content:space-between;font-size:12.5px;color:var(--steel);font-weight:600}
-.bars{display:flex;align-items:flex-end;gap:8px;height:84px;margin-top:12px}
-.bars span{flex:1;border-radius:6px 6px 2px 2px;background:rgba(15,27,50,.12);height:0}
-.bars span.hi{background:var(--gold)}
 .note{font-size:11.5px;color:var(--steel);text-align:right;margin-top:8px}
 .livep{display:inline-flex;align-items:center;gap:6px;color:var(--gold-txt)}
 .livep i{width:7px;height:7px;border-radius:50%;background:var(--gold);box-shadow:0 0 8px var(--gold);animation:breathe 2.6s ease-in-out infinite}
@@ -235,7 +223,6 @@ section{padding:110px 0}
 .fcard b{font-family:var(--display);font-size:19px;display:block}
 .fcard em{font-style:normal;font-size:14px;font-weight:600;color:var(--gold-txt)}
 .fcard p{font-size:14.5px;color:var(--steel);margin-top:4px}
-
 /* ---------- What we do: scroll text reveal + counters ---------- */
 .statement{font-family:var(--display);font-weight:600;font-size:clamp(26px,3.5vw,46px);line-height:1.22;letter-spacing:-.025em;max-width:1050px;margin-top:22px}
 .statement .w{color:rgba(15,27,50,.14);transition:color .25s}
@@ -263,7 +250,6 @@ section{padding:110px 0}
 .side.on p{color:var(--mist-txt)}
 .side.on .sbar{animation:fill 4.5s linear forwards}
 .two.paused .side.on .sbar{animation:none;width:100%}
-
 /* ---------- Custom software: sticky stacking modules ---------- */
 .dark-panel{border-radius:28px;color:#fff;position:relative;overflow:clip;background:linear-gradient(160deg,#122347,#0b1630 60%);border:1px solid rgba(255,255,255,.07);box-shadow:0 40px 90px -45px rgba(11,22,48,.8)}
 .dark-panel::before{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(600px 400px at 100% 0%,rgba(140,196,255,.14),transparent 60%),radial-gradient(500px 400px at 0% 100%,rgba(247,162,27,.12),transparent 60%),repeating-linear-gradient(115deg,rgba(255,255,255,.025) 0 1px,transparent 1px 22px)}
@@ -286,7 +272,6 @@ section{padding:110px 0}
 .mod.cta p{color:#3a2a10}
 .mod.cta .ico{background:var(--mid)}
 .mod.cta .ico svg{stroke:var(--gold)}
-
 /* ---------- Products ---------- */
 .product{display:grid;grid-template-columns:1.05fr .95fr;border-radius:28px;overflow:hidden;color:#fff;position:relative;background:#0d213d;border:1px solid rgba(255,255,255,.08);box-shadow:0 40px 90px -45px rgba(11,22,48,.8)}
 .product-bg{position:absolute;inset:0;z-index:0}
@@ -331,7 +316,6 @@ section{padding:110px 0}
 .m.ok time{color:#9fb0c8}
 .lab{margin-top:18px;display:flex;align-items:center;justify-content:space-between;gap:20px;padding:24px 30px;border-radius:var(--r);color:var(--steel)}
 .lab b{color:var(--ink)}
-
 /* ---------- How we work: big numerals + scroll progress line ---------- */
 .proc{padding:90px 60px}
 .proc-line{height:2px;background:rgba(255,255,255,.1);border-radius:2px;margin:0 0 30px;position:relative;overflow:hidden}
@@ -343,7 +327,6 @@ section{padding:110px 0}
 .step:hover .num,.step.lit .num{color:var(--gold)}
 .step h3{font-size:20px;margin-bottom:10px}
 .step p{color:var(--mist-txt);font-size:15px}
-
 /* ---------- Why: bento with cursor spotlight + tilt ---------- */
 .bento{display:grid;grid-template-columns:1.25fr 1fr 1fr;grid-auto-rows:minmax(200px,auto);gap:18px}
 .tile{position:relative;overflow:hidden;border-radius:20px;padding:30px;transition:transform .25s ease,box-shadow .3s,border-color .3s;--mx:50%;--my:50%}
@@ -387,7 +370,6 @@ form.enq{display:grid;grid-template-columns:1fr 1fr;gap:16px}
 .thanks{display:none;grid-column:1/-1;padding:30px;border-radius:16px;background:#fff3df;text-align:center}
 .thanks h3{font-size:22px;margin-bottom:6px}
 .hp{position:absolute;left:-9999px}
-
 /* ---------- Footer ---------- */
 footer{color:var(--mist-txt);padding:64px 0 34px;background:linear-gradient(180deg,var(--mid-2),var(--mid));position:relative;overflow:hidden}
 footer::before{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(600px 300px at 90% 0%,rgba(247,162,27,.14),transparent 60%)}
@@ -401,7 +383,6 @@ footer ul{list-style:none;display:grid;gap:9px;font-size:15px}
 footer a{text-decoration:none}
 footer a:hover{color:var(--gold-hi)}
 .foot-bottom{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;padding-top:26px;font-size:13px}
-
 /* ---------- Scroll progress dial (Ostina-style) ---------- */
 .dial{position:fixed;left:22px;bottom:22px;z-index:55;width:56px;height:56px;border-radius:50%;border:0;cursor:pointer;display:grid;place-items:center;background:rgba(255,255,255,.85);backdrop-filter:var(--blur);-webkit-backdrop-filter:var(--blur);box-shadow:0 10px 30px -14px rgba(15,27,50,.5);font:700 12px var(--body);color:var(--ink);opacity:0;transform:translateY(10px);transition:opacity .3s,transform .3s}
 .dial.show{opacity:1;transform:none}
@@ -409,7 +390,6 @@ footer a:hover{color:var(--gold-hi)}
 .dial circle{fill:none;stroke-width:3}
 .dial .bg{stroke:rgba(15,27,50,.1)}
 .dial .fg{stroke:var(--gold);stroke-linecap:round}
-
 /* ---------- Reveal ---------- */
 .rv{opacity:0;transform:translateY(22px);transition:opacity .8s ease,transform .8s ease;transition-delay:var(--d,0s)}
 .rv.in{opacity:1;transform:none}
@@ -418,7 +398,6 @@ footer a:hover{color:var(--gold-hi)}
   .hero-media video,.badge i,.live i,.hub .ld,.core::after,.robot,.eye,.halo,.antenna-ball,.shadow-e,.tile.feature::after,.side.on::after{animation:none}
   html{scroll-behavior:auto}
 }
-
 /* ---------- Responsive ---------- */
 @media(max-width:1100px){
   .menu-btn{display:block}
@@ -464,7 +443,6 @@ footer a:hover{color:var(--gold-hi)}
   .core small{display:none}
   .core::after{inset:-14px}
   .scene{padding:56px 16px 16px}
-  .flow-foot{left:16px;right:16px;font-size:12px}
   .counters{gap:12px}
   .counter{padding:20px 16px}
   .side,.product-copy{padding:30px 22px}
@@ -483,7 +461,6 @@ footer a:hover{color:var(--gold-hi)}
   .shadow-e{top:calc(44% + 98px);width:120px}
   .orb{width:44px;height:44px;margin:-22px 0 0 -22px;border-radius:12px}
   .orb svg{width:20px;height:20px}
-  .bot-status{font-size:12.5px}
   .lab{flex-direction:column;align-items:flex-start;padding:22px}
   .contact-card{padding:28px 18px;border-radius:20px}
   form.enq{grid-template-columns:1fr}
@@ -495,10 +472,8 @@ footer a:hover{color:var(--gold-hi)}
 .hero,.hero[class]{padding:0}
 .hero>.wrap{max-width:none;padding:0}
 .hero-card{border-radius:0;border:0;box-shadow:none;min-height:100vh;min-height:100svh;padding:calc(var(--navh) + 60px) max(5vw,24px) 90px calc(max(24px,(100vw - var(--wrap)) / 2 + 24px))}
-.ops{right:max(24px,(100vw - var(--wrap)) / 2 + 24px);bottom:40px}
-@media(max-width:1000px){.hero-card{padding:calc(var(--navh) + 48px) 28px 240px}.ops{right:20px;left:auto;bottom:20px}}
-@media(max-width:600px){.hero{padding:0}.hero-card{padding:calc(var(--navh) + 36px) 20px 250px;border-radius:0}.ops{left:12px;right:12px;bottom:12px}}
-
+@media(max-width:1000px){.hero-card{padding:calc(var(--navh) + 48px) 28px 80px}}
+@media(max-width:600px){.hero{padding:0}.hero-card{padding:calc(var(--navh) + 36px) 20px 64px;border-radius:0}}
 </style>
 </head>
 <body id="top">
@@ -524,15 +499,9 @@ footer a:hover{color:var(--gold-hi)}
     <div class="wrap">
       <div class="hero-card">
         <div class="hero-media" aria-hidden="true">
-          <!-- Drop a looping clip at assets/kaiteq-hero.mp4 and it plays here; until then the photo shows. -->
-          <video id="heroVideo" class="on" autoplay muted playsinline preload="auto" poster="assets/kaiteq-hero.jpg">
-            <source src="assets/kaiteq-hero.mp4" type="video/mp4">
-          </video>
-          <img class="scene-still" id="designStill" src="assets/kaiteq-design.jpg" alt="" loading="lazy">
-          <img class="scene-still" id="supportStill" src="assets/kaiteq-support.jpg" alt="" loading="lazy">
-          <!-- Drop assets/kaiteq-hero-3.mp4 (support scene) and it replaces the still automatically -->
-          <video id="heroVideo3" muted playsinline preload="none">
-            <source src="assets/kaiteq-hero-3.mp4" type="video/mp4">
+          <!-- One continuous film: Listen > Design > Build > Celebrate, crossfaded and looping seamlessly -->
+          <video id="heroVideo" class="on" autoplay muted loop playsinline preload="auto" poster="assets/kaiteq-story.jpg">
+            <source src="assets/kaiteq-story.mp4" type="video/mp4">
           </video>
         </div>
         <div class="hero-copy">
@@ -545,14 +514,12 @@ footer a:hover{color:var(--gold-hi)}
             <a href="#products" class="btn btn-glass">Meet BoshUp!</a>
           </div>
           <ol class="chapters" id="chapters" aria-label="Our process">
-            <li data-c="talk"><b>Talk</b><span></span></li>
+            <li data-c="listen"><b>Listen</b><span></span></li>
             <li data-c="design"><b>Design</b><span></span></li>
-            <li data-c="support"><b>Support</b><span></span></li>
+            <li data-c="build"><b>Build</b><span></span></li>
+            <li data-c="celebrate"><b>Celebrate</b><span></span></li>
           </ol>
-        </div>
-        <div class="ops glass-d" aria-hidden="true">
-          <div class="ops-head"><span class="live"><i></i> Automations live</span><span id="count">0 tasks today</span></div>
-          <ul id="feed"></ul>
+          <p class="chap-cap" id="chapCap" aria-live="off">He tells us what's slowing his business down.</p>
         </div>
       </div>
     </div>
@@ -618,9 +585,11 @@ footer a:hover{color:var(--gold-hi)}
                 <rect x="80" y="182" width="30" height="8" rx="4" fill="#f7a21b" opacity=".85"/>
               </svg>
             </div>
-            <div class="bot-status glass"><i></i><span id="botTxt">Reading 14 new emails</span></div>
           </div>
-          <div class="flow-foot"><span><b>Runs 24/7</b> · a person approves what matters</span><span>Example</span></div>
+<div class="ops ops-mini" aria-hidden="true">
+          <div class="ops-head"><span class="live"><i></i> Automations live</span><span id="count">0 tasks today</span></div>
+          <ul id="feed"></ul>
+        </div>
         </div>
 
         <!-- Scene 3: Results (live) -->
@@ -1021,7 +990,7 @@ footer a:hover{color:var(--gold-hi)}
     li.innerHTML = '<span class="tag t' + c + '"></span><span class="txt"></span><time>' + pad(d.getHours()) + ':' + pad(d.getMinutes()) + '</time>';
     li.children[0].textContent = tag; li.children[1].textContent = txt;
     feed.appendChild(li);
-    while (feed.children.length > 3) feed.removeChild(feed.firstChild);
+    while (feed.children.length > 2) feed.removeChild(feed.firstChild);
     count += 1 + Math.floor(Math.random() * 3); countEl.textContent = count.toLocaleString('en-GB') + ' tasks today';
   }
   pushOp(); pushOp(); pushOp();
@@ -1056,7 +1025,6 @@ footer a:hover{color:var(--gold-hi)}
 
   const tabs = $$('.steps-nav button'), scenes = $$('.scene'), cap = $('#stageCap');
   const caps = ['01 / Connect <span>· your tools, one flow</span>', '02 / Automate <span>· routine work on autopilot</span>', '03 / Results <span>· progress you can measure</span>', '04 / Way forward <span>· simplify, automate, grow</span>'];
-  let nfT = null;
   let cur = 0, auto = null, resume = null;
   // live results: a smooth line that grows across the chart, figures count in step
   const lc = $('#lc'), lcLine = $('#lcLine'), lcArea = $('#lcArea'), lcRect = $('#lcRect'), lcDot = $('#lcDot'), lcTip = $('#lcTip');
@@ -1102,8 +1070,7 @@ footer a:hover{color:var(--gold-hi)}
     tabs.forEach((t, k) => { t.setAttribute('aria-selected', k === i); t.style.setProperty('--dur', (k >= 2 ? DUR + 1500 : DUR) + 'ms'); const b = t.querySelector('.bar'); b.style.animation = 'none'; b.offsetWidth; b.style.animation = ''; });
     scenes.forEach((s, k) => s.classList.toggle('on', k === i));
     cap.innerHTML = caps[i];
-    clearInterval(nfT);
-    if (i === 1) { const sts = ['Reading 14 new emails', 'Drafting a quote for Fern & Co', 'Reconciling payments in Xero', 'Updating the CRM', 'Building the weekly report', 'Chasing 2 overdue invoices']; let si = 0; const st = () => { botTxt.textContent = sts[si++ % sts.length] + '…'; }; st(); nfT = setInterval(st, 1800); }
+    
     stopLive();
     if (i === 2) startLive();
   }
@@ -1113,7 +1080,7 @@ footer a:hover{color:var(--gold-hi)}
   if (reduce) tabs.forEach(t => t.querySelector('.bar').style.width = '0');
 
   // ---------- Robot orbit ----------
-  const bot = $('#bot'), botTxt = $('#botTxt'), ring1 = $('#ring1'), ring2 = $('#ring2');
+  const bot = $('#bot'), ring1 = $('#ring1'), ring2 = $('#ring2');
   const orbIcons = [
     ['o-n', '<rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/>'],
     ['o-a', '<path d="M6 3h9l4 4v14H6z"/><path d="M14 3v5h5M9 13h6M9 17h4"/>'],
@@ -1216,71 +1183,41 @@ footer a:hover{color:var(--gold-hi)}
     }), { threshold: .2 });
     vObs.observe($('#buVideos'));
   } else playV(0);
-  // ---------- Hero: the whole process as a story (Talk > Design > Build > Launch > Support) ----------
+  // ---------- Hero: one film, chapters follow the video's own clock ----------
   {
-    const hv1 = $('#heroVideo'), hv3 = $('#heroVideo3'), opsCard = $('.ops');
-    const chips = $$('#chapters li'), FADE = 1400;
-    const wide = () => window.innerWidth > 1000;
-    const play = v => { const p = v.play(); if (p && p.catch) p.catch(() => {}); };
-    let hv3ok = true;
-    hv3.addEventListener('error', () => { hv3ok = false; }, true);
-    hv3.querySelector('source').addEventListener('error', () => { hv3ok = false; syncChips(SCENES[idx].c); });
-
-    const SCENES = [
-      { c: 'talk', kind: 'video', el: hv1, ops: true },
-      { c: 'design', kind: 'still', el: $('#designStill') },
-      { c: 'support', kind: 'still', el: $('#supportStill'), alt: hv3, ops: true }
+    const hv = $('#heroVideo'), cap = $('#chapCap'), chips = $$('#chapters li');
+    // chapter start times (seconds) inside kaiteq-story.mp4, and whether the ops card shows
+    const CH = [
+      { c: 'listen', t: 0, cap: "He tells us what's slowing his business down." },
+      { c: 'design', t: 4.77, cap: 'We sketch the fix together, with his ideas in it.' },
+      { c: 'build', t: 7.89, cap: 'We build it, and he watches it come to life.' },
+      { c: 'celebrate', t: 13.06, cap: "It's live, it works, and the paperwork's gone." }
     ];
-    let idx = 0, timer = null;
-    const usable = s => !(s.needsWide && !wide());
-    function syncChips(activeC) {
-      let passed = true;
-      chips.forEach(ch => {
-        const sc = SCENES.find(s => s.c === ch.dataset.c);
-        ch.classList.toggle('hidden', !usable(sc));
-        const isOn = ch.dataset.c === activeC;
-        if (isOn) passed = false;
-        ch.classList.toggle('on', isOn); ch.classList.toggle('done', passed && !isOn);
+    let cur = -1;
+    function setChapter(i) {
+      if (i === cur) return; cur = i;
+      const end = i < CH.length - 1 ? CH[i + 1].t : (hv.duration || 18.6);
+      chips.forEach((ch, k) => {
+        ch.classList.toggle('on', k === i);
+        ch.classList.toggle('done', k < i);
+        if (k === i) {
+          const left = Math.max(0.3, end - (hv.currentTime || CH[i].t));
+          ch.style.setProperty('--cd', (left * 1000) + 'ms');
+          const b = ch.querySelector('span'); b.style.animation = 'none'; b.offsetWidth; b.style.animation = '';
+        }
       });
+      cap.classList.add('swap'); setTimeout(() => { cap.textContent = CH[i].cap; cap.classList.remove('swap'); }, 350);
     }
-    function setChipDur(ms) { const on = chips.find(c => c.classList.contains('on')); if (!on) return; on.style.setProperty('--cd', ms + 'ms'); const b = on.querySelector('span'); b.style.animation = 'none'; b.offsetWidth; b.style.animation = ''; }
-    function next() { let n = idx; do { n = (n + 1) % SCENES.length; } while (!usable(SCENES[n])); go(n); }
-    function go(n) {
-      clearTimeout(timer);
-      const prev = SCENES[idx], base = SCENES[n]; idx = n;
-      // support: use the video once it exists, otherwise the still
-      const s = (base.alt && hv3ok && base.alt.readyState >= 1) ? Object.assign({}, base, { kind: 'video', el: base.alt }) : base;
-      SCENES.forEach(x => { if (x.el !== s.el) x.el.classList.remove('on'); if (x.alt && x.alt !== s.el) x.alt.classList.remove('on'); });
-      s.el.classList.add('on');
-      opsCard.classList.toggle('away', !s.ops);
-      syncChips(s.c);
-      [hv1, hv3].forEach(v => { if (v !== s.el) setTimeout(() => { if (!v.classList.contains('on')) v.pause(); }, FADE + 100); });
-      if (s.kind === 'video') {
-        const v = s.el; v.preload = 'auto'; v.currentTime = 0; play(v);
-        const start = () => setChipDur(((v.duration || 8) * 1000) + (s.hold || 0));
-        if (v.readyState >= 1) start(); else v.addEventListener('loadedmetadata', start, { once: true });
-        v.onended = () => { timer = setTimeout(next, s.hold || 0); };
-        // start the crossfade a little before the end for clips without a hold
-        v.ontimeupdate = () => { if (!s.hold && v.duration && v.currentTime >= v.duration - FADE / 1000) { v.ontimeupdate = null; v.onended = null; next(); } };
-        // warm up the next video while this one plays
-        const nv = SCENES.slice(n + 1).find(x => x.kind === 'video' && usable(x));
-        if (nv && nv.el.preload !== 'auto') { nv.el.preload = 'auto'; nv.el.load(); }
-      } else if (s.kind === 'still') {
-        const dur = 7500; s.el.style.animation = 'none'; s.el.offsetWidth; s.el.style.animation = '';
-        setChipDur(dur); timer = setTimeout(next, dur);
-      } else {
-        const dur = s.run();
-        setChipDur(dur);
-        timer = setTimeout(next, dur);
-      }
+    function sync() {
+      const t = hv.currentTime; let i = 0;
+      for (let k = 0; k < CH.length; k++) if (t >= CH[k].t) i = k;
+      setChapter(i);
     }
-    if (reduce) { hv1.pause(); syncChips('talk'); chips.forEach(c => c.classList.remove('on')); }
-    else {
-      if (hv1.readyState >= 1) go(0); else hv1.addEventListener('loadedmetadata', () => go(0), { once: true });
-      setTimeout(() => { if (hv3.preload === 'none') { hv3.preload = 'metadata'; hv3.load(); } }, 2500);
-      hv3.addEventListener('loadedmetadata', () => syncChips(SCENES[idx].c));
-      window.addEventListener('resize', () => syncChips(SCENES[idx].c));
-    }
+    hv.addEventListener('timeupdate', sync);
+    hv.addEventListener('seeked', () => { cur = -1; sync(); });
+    hv.addEventListener('play', () => { cur = -1; sync(); });
+    if (reduce) { hv.removeAttribute('autoplay'); hv.loop = false; hv.pause(); setChapter(0); chips.forEach(c => c.classList.remove('on')); }
+    else { const p = hv.play(); if (p && p.catch) p.catch(() => {}); sync(); }
   }
 
   // ---------- Forms: Netlify in the background, email as a fallback ----------

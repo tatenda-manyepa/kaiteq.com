@@ -504,6 +504,16 @@ footer a:hover{color:var(--gold-hi)}
   .product-bg video{object-position:center}
   .product-bg::after{background:linear-gradient(180deg,transparent 55%,#0d213d)}
 }
+
+/* ---------- Never crop the film (v2) ---------- */
+@media(min-width:1001px){
+  /* film starts below the fixed header, so the header never covers heads */
+  .hero-media{top:var(--navh)}
+  /* show the whole frame; any spare width becomes navy on the left, where the headline sits */
+  .hero-media video{object-fit:contain;object-position:right center;background:var(--mid);
+    -webkit-mask-image:linear-gradient(90deg,transparent 0,#000 18%);mask-image:linear-gradient(90deg,transparent 0,#000 18%)}
+  .hero-card{height:auto;min-height:calc(var(--navh) + min(100svh - var(--navh), 56.25vw));max-height:none}
+}
 </style>
 </head>
 <body id="top">

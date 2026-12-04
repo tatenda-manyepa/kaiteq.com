@@ -1224,15 +1224,19 @@ footer a:hover{color:var(--gold-hi)}
   // ---------- Hero: one film, chapters follow the video's own clock ----------
   {
     const hv = $('#heroVideo'), chips = $$('#chapters li');
-    // Large screens: try the sharp 1080p film; if it isn't available, keep the 720p one playing
+    // Large screens: try the sharp 1080p film, but only if it is a real video; otherwise keep the 720p one
     { const src = hv.querySelector('source'), sd = src.getAttribute('src');
       if (src.dataset.hd && window.innerWidth > 1000 && window.innerWidth * (window.devicePixelRatio || 1) > 1500) {
-        fetch(src.dataset.hd, { method: 'HEAD' }).then(r => {
-          if (!r.ok) return;
+        const probe = document.createElement('video'); probe.muted = true; probe.preload = 'metadata'; probe.src = src.dataset.hd;
+        const ok = () => {
+          const good = probe.duration > 5; probe.removeAttribute('src'); probe.load();
+          if (!good) return;
           const t = hv.currentTime; src.src = src.dataset.hd; hv.load();
           hv.addEventListener('loadedmetadata', () => { try { hv.currentTime = t; } catch (e) {} const p = hv.play(); if (p && p.catch) p.catch(() => {}); }, { once: true });
-          hv.addEventListener('error', () => { src.src = sd; hv.load(); const p = hv.play(); if (p && p.catch) p.catch(() => {}); }, { once: true });
-        }).catch(() => {});
+          const back = () => { src.src = sd; hv.load(); const p = hv.play(); if (p && p.catch) p.catch(() => {}); };
+          src.addEventListener('error', back, { once: true }); hv.addEventListener('error', back, { once: true });
+        };
+        probe.addEventListener('loadedmetadata', ok, { once: true });
       }
     }
     // chapter start times (seconds) inside kaiteq-story.mp4, and whether the ops card shows

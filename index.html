@@ -1239,13 +1239,13 @@ footer a:hover{color:var(--gold-hi)}
     const CH = [
       { c: 'listen', t: 0, cap: "He tells us what's slowing his business down." },
       { c: 'design', t: 4.77, cap: 'We sketch the fix together, with his ideas in it.' },
-      { c: 'build', t: 7.89, cap: 'We build it, and he watches it come to life.' },
-      { c: 'celebrate', t: 13.06, cap: "It's live, it works, and the paperwork's gone." }
+      { c: 'build', t: 6.8, cap: 'We build it, and he watches it come to life.' },
+      { c: 'celebrate', t: 11.97, cap: "It's live, it works, and the paperwork's gone." }
     ];
     let cur = -1;
     function setChapter(i) {
       if (i === cur) return; cur = i;
-      const end = i < CH.length - 1 ? CH[i + 1].t : (hv.duration || 18.6);
+      const end = i < CH.length - 1 ? CH[i + 1].t : (hv.duration || 17.5);
       chips.forEach((ch, k) => {
         ch.classList.toggle('on', k === i);
         ch.classList.toggle('done', k < i);

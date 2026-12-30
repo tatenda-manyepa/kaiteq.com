@@ -360,6 +360,29 @@ section{padding:110px 0}
 .tile.feature h2{font-size:clamp(30px,3.2vw,44px);margin:18px 0 14px}
 .tile.feature p{color:var(--mist-txt);font-size:17px;margin-bottom:28px}
 .tile.feature .btn{align-self:flex-start}
+/* ---------- Giving back ---------- */
+.giving{display:grid;grid-template-columns:1.15fr .85fr;gap:56px;align-items:center;padding:56px 60px}
+.giving h2{font-size:clamp(28px,3vw,40px);margin:18px 0 14px}
+.giving-copy p{color:var(--mist-txt);font-size:17px;max-width:560px}
+.giving-card{padding:26px;border-radius:20px;background:var(--glass-d);border:1px solid var(--glass-db)}
+.giving-logo{flex:none;width:112px;height:112px;border-radius:50%}
+.giving-list{list-style:none;display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
+.giving-list li{padding:6px 13px;border-radius:999px;border:1px solid var(--glass-db);background:var(--glass-d);color:#fff;font-size:14px}
+.giving-id{display:flex;align-items:center;gap:22px}
+.giving-act{margin-top:22px;padding-top:20px;border-top:1px solid var(--glass-db)}
+.giving-act p{color:var(--mist-txt);font-size:15.5px}
+.giving-btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+.giving-vol{color:#fff;border:1px solid rgba(255,255,255,.28);transition:border-color .3s ease,background .3s ease}
+.giving-vol:hover{border-color:var(--gold);background:rgba(255,255,255,.05)}
+.giving-card h3{font-size:20px;margin-bottom:6px}
+.giving-card small{display:block;color:var(--mist-txt);font-size:14px}
+.giving-link{display:inline-flex;align-items:center;gap:8px;min-height:44px;margin-top:4px;color:var(--gold);font-weight:600;font-size:15px;text-decoration:none;transition:color .3s ease}
+.giving-link:hover{color:var(--gold-hi)}
+.giving-link svg{width:16px;height:16px;transition:transform .4s cubic-bezier(.2,.8,.2,1)}
+.giving-link:hover svg{transform:translateX(4px)}
+@media(max-width:1000px){.giving{grid-template-columns:1fr;gap:32px;padding:48px 36px}}
+@media(max-width:600px){.giving{padding:40px 22px}.giving-card{padding:20px 18px}.giving-id{gap:14px}.giving-logo{width:72px;height:72px}.giving-card small{font-size:13px}}
+@media(prefers-reduced-motion:reduce){.giving-link svg{transition:none}}
 /* ---------- Contact ---------- */
 .contact-card{display:grid;grid-template-columns:.9fr 1.1fr;gap:56px;border-radius:24px;padding:60px}
 .contact-card h2{font-size:clamp(30px,3.4vw,44px);margin:18px 0}
@@ -849,6 +872,41 @@ footer a:hover{color:var(--gold-hi)}
     </div>
   </section>
 
+  <!-- ================= Giving back ================= -->
+  <section id="giving" style="padding-top:0">
+    <div class="wrap">
+      <div class="dark-panel giving rv">
+        <div class="giving-copy">
+          <span class="eyebrow dark">Giving back</span>
+          <h2>Proud to support Chaminuka Trust.</h2>
+          <p>Chaminuka Trust works with vulnerable communities in Zimbabwe, helping women, young people, children and people with disabilities through training, sustainable livelihoods and compassionate support.</p>
+          <ul class="giving-list" aria-label="Chaminuka Trust projects">
+            <li>Fish farming</li><li>Mushrooms</li><li>Bee keeping</li><li>Poultry</li><li>Vegetable gardening</li>
+          </ul>
+        </div>
+        <div class="giving-card">
+          <div class="giving-id">
+            <img class="giving-logo" src="assets/chaminuka-trust-logo.png" width="234" height="234" alt="Chaminuka Trust logo" loading="lazy">
+            <div>
+              <h3>Chaminuka Trust</h3>
+              <small>Hope · Dignity · Opportunity</small>
+              <a class="giving-link" href="https://chaminukatrust.byethost24.com/about.php" target="_blank" rel="noopener">Visit their website
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></a>
+            </div>
+          </div>
+          <div class="giving-act">
+            <p>Join us in supporting them. You can donate or volunteer directly with the trust.</p>
+            <div class="giving-btns">
+              <a class="btn btn-gold" href="https://chaminukatrust.byethost24.com/donate.php" target="_blank" rel="noopener">Donate
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></a>
+              <a class="btn giving-vol" href="https://chaminukatrust.byethost24.com/volunteer.php" target="_blank" rel="noopener">Volunteer</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <!-- ================= Contact ================= -->
   <section id="contact" style="padding-top:0">
     <div class="wrap">
@@ -895,6 +953,7 @@ footer a:hover{color:var(--gold-hi)}
       <div>
         <a href="#top" class="logo">KAI-TE<b>Q</b><small>OPERATIONAL INTELLIGENCE &amp; AUTOMATION</small></a>
         <p>Custom software and products that do the busywork. Makers of <b style="color:#fff">BoshUp!</b></p>
+        <p>Proud supporters of <a href="#giving" style="color:#fff;font-weight:600">Chaminuka Trust</a></p>
       </div>
       <div>
         <h4>Explore</h4>

@@ -1117,7 +1117,8 @@ footer a:hover{color:var(--gold-hi)}
     const bars = $$('#auSteps span i'), items = $$('#auSteps li');
     const BEAT = 2800, N = orbs.length, TAU = Math.PI * 2, loops = [];
     const cl = v => Math.max(0, Math.min(1, v)), sm = v => { v = cl(v); return v * v * v * (v * (v * 6 - 15) + 10); }, mod = (a, b) => ((a % b) + b) % b;
-    const loop = (el, frames, beats, from, easing) => { const a = el.animate(frames, { duration: beats * BEAT, iterations: Infinity, iterationStart: mod(from || 0, 1), easing: easing || 'linear' }); loops.push(a); return a; };
+    // starting points live in the keyframes: iPhones ignore iterationStart, which stacked every icon on one spot
+    const loop = (el, frames, beats) => { const a = el.animate(frames, { duration: beats * BEAT, iterations: Infinity, easing: 'linear' }); loops.push(a); return a; };
     const sample = (n, f) => Array.from({ length: n + 1 }, (_, i) => f(i / n));
     // jobs: one unbroken, slow roll. The first few repeat at the end so the join can't be seen
     const list = document.createElement('div'); list.className = 'au-list';
@@ -1129,11 +1130,11 @@ footer a:hover{color:var(--gold-hi)}
       W = sky.clientWidth; const H = sky.clientHeight, small = W < 480;
       const RX = Math.min(W / 2 - (small ? 30 : 58), 270), RY = small ? 62 : 80, CY = H / 2 + (small ? 14 : 16);
       rings.forEach((e, i) => { e.setAttribute('cx', W / 2); e.setAttribute('cy', CY); e.setAttribute('rx', RX * (i ? .72 : 1)); e.setAttribute('ry', RY * (i ? .72 : 1)); });
-      const path = sample(144, p => {
-        const a = Math.PI / 2 + p * TAU, d = (Math.sin(a) + 1) / 2;
+      const path = k => sample(144, p => {
+        const a = Math.PI / 2 + (p - k / N) * TAU, d = (Math.sin(a) + 1) / 2;
         return { transform: 'translate3d(' + (W / 2 + RX * Math.cos(a)).toFixed(2) + 'px,' + (CY + RY * Math.sin(a)).toFixed(2) + 'px,' + (Math.sin(a) * 20).toFixed(2) + 'px) scale(' + ((small ? .5 : .62) + d * (small ? .34 : .42)).toFixed(4) + ')', opacity: +(.42 + .58 * sm(d * 1.5)).toFixed(3) };
       });
-      if (orbit) orbit.forEach(a => a.effect.setKeyframes(path)); else orbit = orbs.map((o, k) => loop(o, path, N, -k / N));
+      if (orbit) orbit.forEach((a, k) => a.effect.setKeyframes(path(k))); else orbit = orbs.map((o, k) => loop(o, path(k), N));
       // ribbon of light: a turning glow seen through a ring, one half behind the head and one half in front
       const rx = RX * .72, ry = RY * .72, R = rx + 6;
       trails.forEach((t, z) => {
@@ -1144,10 +1145,10 @@ footer a:hover{color:var(--gold-hi)}
     }
     layout();
     orbs.forEach((o, k) => {
-      const off = { opacity: 0, transform: 'scale(.5)' }, on = { opacity: 1, transform: 'scale(1)' }, e = 'cubic-bezier(.4,0,.2,1)';
-      loop(o.querySelector('em'), [{ ...off, offset: 0 }, { ...off, offset: .35 / N, easing: e }, { ...on, offset: .65 / N }, { ...on, offset: 1.4 / N, easing: e }, { ...off, offset: 1.9 / N }, { ...off, offset: 1 }], N, (.5 - k) / N);
+      // the tick pops in as the icon reaches the front, then fades (x = beats since half a beat before that)
+      loop(o.querySelector('em'), sample(N * 40, p => { const x = mod(p * N + .5 - k, N), v = x < 1 ? sm((x - .35) / .3) : 1 - sm((x - 1.4) / .5); return { opacity: +v.toFixed(3), transform: 'scale(' + (.5 + v / 2).toFixed(3) + ')' }; }), N);
     });
-    trails.forEach(t => loop(t.querySelector('.au-spin'), [{ transform: 'rotate(0deg)' }, { transform: 'rotate(360deg)' }], 2, .25));
+    trails.forEach(t => loop(t.querySelector('.au-spin'), [{ transform: 'rotate(90deg)' }, { transform: 'rotate(450deg)' }], 2));
     loop(list, [{ transform: 'translate3d(0,-20px,0)' }, { transform: 'translate3d(0,' + (-20 - N * 40) + 'px,0)' }], N);
     // robot: floats, glances from side to side, glows as each task lands
     const wave = 'cubic-bezier(.45,.05,.55,.95)';

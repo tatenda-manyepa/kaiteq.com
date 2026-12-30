@@ -376,25 +376,33 @@ section{padding:110px 0}
 .au .sec-head{margin-bottom:30px}
 .au .sec-head h2{margin-bottom:0;font-size:clamp(30px,3.2vw,44px)}
 .au-steps{list-style:none;display:grid;gap:6px}
-.au-steps li{--on:0}
-.au-steps button{position:relative;display:block;width:100%;padding:14px 0 18px;border:0;background:none;font:inherit;color:inherit;text-align:left;cursor:pointer;opacity:calc(.62 + var(--on) * .38)}
+.au-steps button{position:relative;display:block;width:100%;padding:14px 0 18px;border:0;background:none;font:inherit;color:inherit;text-align:left;cursor:pointer;opacity:.62;transition:opacity .6s ease}
+.au-steps li.on button{opacity:1}
 .au-steps button:focus-visible{outline:2px solid var(--gold);outline-offset:4px;border-radius:6px}
 .au-steps b{font-family:var(--display);font-size:19px;display:block}
 .au-steps em{display:block;font-style:normal;color:var(--steel);font-size:15.5px;margin-top:2px}
 .au-steps span{position:absolute;left:0;right:0;bottom:0;height:2px;border-radius:2px;background:rgba(15,27,50,.09);overflow:hidden}
-.au-steps i{position:absolute;inset:0;background:var(--gold);transform:scaleX(0);transform-origin:left;opacity:var(--on)}
+.au-steps i{position:absolute;inset:0;background:var(--gold);transform:scaleX(0);transform-origin:left;opacity:0;transition:opacity .6s ease;will-change:transform}
+.au-steps li.on i{opacity:1}
+.au-stage.glass{backdrop-filter:none;-webkit-backdrop-filter:none;background:rgba(250,251,254,.86)}
 .au-stage{position:relative;border-radius:28px;overflow:hidden;padding:0 16px 16px}
 .au-sky{position:relative;height:370px}
 .au-rings{position:absolute;inset:0;width:100%;height:100%}
 .au-rings ellipse{fill:none;stroke:rgba(15,27,50,.16);stroke-width:1.3;stroke-dasharray:3 6}
 .au-rings ellipse+ellipse{stroke:rgba(247,162,27,.4);stroke-dasharray:none}
-.au-trail{position:absolute;inset:0;width:100%;height:100%;z-index:3;pointer-events:none}
+.au-trail{position:absolute;inset:0;z-index:3;pointer-events:none}
 .au-trail.front{z-index:6}
-.au-trail line{stroke:var(--gold)}
+.au-flat{position:absolute}
+.au-spin{position:absolute;inset:0;border-radius:50%;will-change:transform;background:conic-gradient(rgba(247,162,27,0) 38%,rgba(247,162,27,.35) 72%,#f7a21b 97%,#ffd98a 99.2%,rgba(247,162,27,0) 100%)}
 .au-glow{position:absolute;left:calc(50% - 170px);top:calc(50% - 175px);width:340px;height:340px;border-radius:50%;background:radial-gradient(circle,rgba(247,162,27,.28),rgba(140,196,255,.14) 48%,transparent 70%)}
 .au-bot{position:absolute;z-index:5;left:calc(50% - 82px);top:calc(50% - 116px);width:164px;transform-origin:50% 90%;will-change:transform}
 .au-bot svg{width:100%;height:auto;overflow:visible}
-.au-eye{transform-box:fill-box;transform-origin:center}
+.au-bot svg{display:block}
+.au-sky{transform-style:preserve-3d}
+.au-rings{transform:translateZ(-29px)}
+.au-eyes{position:absolute;left:33.684%;top:41.818%;width:32.632%;height:7.273%;display:flex;justify-content:space-between;will-change:transform}
+.au-eyes i{width:32.26%;border-radius:99px;background:#ffb43a}
+.au-ant{position:absolute;left:46.842%;top:.455%;width:6.316%;height:5.455%;border-radius:50%;background:#f7a21b;will-change:opacity}
 .au-shadow{position:absolute;left:calc(50% - 66px);top:calc(50% + 84px);width:132px;height:18px;border-radius:50%;background:radial-gradient(ellipse,rgba(11,22,48,.26),transparent 70%)}
 .ob{position:absolute;left:-30px;top:-30px;width:60px;height:60px;border-radius:17px;display:grid;place-items:center;will-change:transform;box-shadow:0 16px 28px -14px rgba(11,22,48,.55)}
 .ob svg{width:27px;height:27px;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
@@ -408,13 +416,14 @@ section{padding:110px 0}
 .au-head{display:flex;align-items:center;gap:9px;font-size:13.5px;padding-bottom:11px;border-bottom:1px solid rgba(255,255,255,.1)}
 .au-head i{flex:none;width:8px;height:8px;border-radius:50%;background:var(--gold)}
 .au-titles{flex:1;display:grid}
-.au-titles b{grid-area:1/1;font-weight:600;opacity:0}
-.au-titles b:first-child{opacity:1}
+.au-titles b{grid-area:1/1;font-weight:600}
+.au-titles b,.au-pane{opacity:0;transform:translate3d(0,8px,0);transition:opacity .6s cubic-bezier(.4,0,.2,1),transform 0s .6s}
+.au-titles b.on,.au-pane.on{opacity:1;transform:none;transition:opacity .9s cubic-bezier(.4,0,.2,1) .06s,transform .9s cubic-bezier(.2,.7,.2,1) .06s}
 .au-head small{font-size:12.5px;font-weight:500;color:var(--mist-txt)}
 .au-panes{position:relative;height:128px;margin-top:6px}
 .au-pane{position:absolute;inset:0;will-change:opacity,transform}
-.au-pane+.au-pane{opacity:0;visibility:hidden}
-.au-rows{height:120px;overflow:hidden}
+.au-rows{height:124px;overflow:hidden;-webkit-mask-image:linear-gradient(transparent,#000 24%,#000 76%,transparent);mask-image:linear-gradient(transparent,#000 24%,#000 76%,transparent)}
+.au-list{will-change:transform}
 .au-kpis{display:grid;grid-template-columns:repeat(4,auto);justify-content:space-between;align-items:center;gap:8px 14px}
 .au-kpis strong{display:block;font-family:var(--display);font-size:30px;line-height:1.15;letter-spacing:-.03em;white-space:nowrap;font-variant-numeric:tabular-nums}
 .au-kpis small{display:block;font-size:13px;color:var(--mist-txt);margin-top:4px}
@@ -424,11 +433,11 @@ section{padding:110px 0}
 .au-plot i{position:absolute;width:12px;height:12px;margin:-6px;border-radius:50%;background:var(--gold);box-shadow:0 0 0 4px rgba(247,162,27,.25)}
 .au-plot u{position:absolute;text-decoration:none;white-space:nowrap;background:#fff;color:var(--mid);font-size:12.5px;font-weight:700;padding:3px 9px;border-radius:7px;font-variant-numeric:tabular-nums}
 .au-axis{display:flex;justify-content:space-between;font-size:12.5px;color:var(--mist-txt)}
-.au-row{position:absolute;left:0;right:0;top:0;height:40px;display:grid;grid-template-columns:78px 1fr auto;gap:14px;align-items:center;font-size:14px;will-change:transform}
+.au-row{height:40px;display:grid;grid-template-columns:78px 1fr auto;gap:14px;align-items:center;font-size:14px}
 .au-row b{font-size:12px;font-weight:700;text-align:center;padding:4px 0;border-radius:7px;color:var(--mid)}
 .au-row .g0{background:var(--gold)}.au-row .g1{background:var(--teal)}.au-row .g2{background:var(--sky)}
 .au-row span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:#e6ecf6}
-.au-row time{font-size:12.5px;color:var(--mist-txt);font-variant-numeric:tabular-nums}
+.au-row svg{width:18px;height:18px;margin-right:2px;fill:none;stroke:var(--gold);stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
 @media(max-width:1000px){.au{grid-template-columns:1fr;gap:34px}.au-steps{grid-template-columns:repeat(3,1fr);gap:20px}}
 @media(max-width:600px){
   .au-steps{gap:12px}.au-steps button{padding:10px 0 12px}.au-steps b{font-size:16px}.au-steps em{display:none}
@@ -439,7 +448,7 @@ section{padding:110px 0}
   .au-tools{font-size:14px;padding-bottom:15px}
   .au-kpis{grid-template-columns:1fr 1fr;justify-content:stretch}.au-kpis strong{font-size:24px}.au-kpis small{margin-top:0}
   .au-feed{padding:13px 12px 8px}
-  .au-row{grid-template-columns:66px 1fr;gap:10px;font-size:13px}.au-row time{display:none}
+  .au-row{grid-template-columns:66px 1fr;gap:10px;font-size:13px}.au-row svg{display:none}
 }
 /* ---------- Why, inside How we work ---------- */
 .why{list-style:none;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;margin-top:38px;padding-top:34px;border-top:1px solid rgba(255,255,255,.1)}
@@ -634,13 +643,11 @@ footer a:hover{color:var(--gold-hi)}
   .hero-card{height:auto;min-height:calc(var(--navh) + min(100svh - var(--navh), 56.25vw));max-height:none}
 }
 
-/* ---------- Hero scenes: a soft-edged glide from one to the next ---------- */
-/* .hs is a window with a feathered left edge; it travels across while the picture inside barely drifts */
-.hero-media .hs{position:absolute;top:0;bottom:0;left:-30%;width:130%;visibility:hidden;z-index:0;overflow:hidden;
-  -webkit-mask-image:linear-gradient(90deg,transparent 0,rgba(0,0,0,.5) 11.5%,#000 23%);mask-image:linear-gradient(90deg,transparent 0,rgba(0,0,0,.5) 11.5%,#000 23%)}
-.hero-media .hs.on{visibility:visible;z-index:1}
-.hero-media .hs.in{visibility:visible;z-index:2}
-.hero-media .hs video{inset:0 0 0 auto;width:76.9231%;height:100%;opacity:1;transition:none}
+/* ---------- Films: the BoshUp! crossfade (0.9s, same easing) ---------- */
+.hero-media .hs{position:absolute;inset:0;opacity:0;visibility:hidden;transition:opacity .9s cubic-bezier(.4,0,.2,1),visibility 0s .9s}
+.hero-media .hs.on{opacity:1;visibility:visible;z-index:1;transition:opacity .9s cubic-bezier(.4,0,.2,1)}
+.hero-media .hs video{opacity:1;transition:none}
+.product-bg video{transition:opacity .9s cubic-bezier(.4,0,.2,1)}
 </style>
 </head>
 <body id="top">
@@ -665,8 +672,8 @@ footer a:hover{color:var(--gold-hi)}
     <div class="wrap">
       <div class="hero-card">
         <div class="hero-media" aria-hidden="true">
-          <!-- Four short scenes: Listen > Design > Build > Celebrate, each gliding softly over the last -->
-          <div class="hs on"><video muted playsinline preload="auto" autoplay poster="assets/kaiteq-story.jpg" data-sd="assets/kaiteq-scene-1.mp4" data-hd="assets/kaiteq-scene-1-1080.mp4"></video></div>
+          <!-- Four short scenes: Listen > Design > Build > Celebrate, crossfading exactly as on the BoshUp! page -->
+          <div class="hs on"><video muted playsinline preload="auto" poster="assets/kaiteq-story.jpg" data-sd="assets/kaiteq-scene-1.mp4" data-hd="assets/kaiteq-scene-1-1080.mp4"></video></div>
           <div class="hs"><video muted playsinline preload="none" data-sd="assets/kaiteq-scene-2.mp4" data-hd="assets/kaiteq-scene-2-1080.mp4"></video></div>
           <div class="hs"><video muted playsinline preload="none" data-sd="assets/kaiteq-scene-3.mp4" data-hd="assets/kaiteq-scene-3-1080.mp4"></video></div>
           <div class="hs"><video muted playsinline preload="none" data-sd="assets/kaiteq-scene-4.mp4" data-hd="assets/kaiteq-scene-4-1080.mp4"></video></div>
@@ -718,7 +725,7 @@ footer a:hover{color:var(--gold-hi)}
         <div class="au-sky" id="auSky" aria-hidden="true">
           <div class="au-glow"></div>
           <svg class="au-rings"><ellipse/><ellipse/></svg>
-          <svg class="au-trail"></svg><svg class="au-trail front"></svg>
+          <div class="au-trail"><div class="au-flat"><div class="au-spin"></div></div></div><div class="au-trail front"><div class="au-flat"><div class="au-spin"></div></div></div>
           <div class="au-shadow"></div>
           <div class="au-bot"><svg viewBox="0 0 190 220" aria-hidden="true">
                 <defs>
@@ -728,7 +735,6 @@ footer a:hover{color:var(--gold-hi)}
                   <linearGradient id="au-b" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#20386b"/><stop offset="1" stop-color="#0b1630"/></linearGradient>
                 </defs>
                 <line x1="95" y1="30" x2="95" y2="8" stroke="#1c3463" stroke-width="4" stroke-linecap="round"/>
-                <circle class="au-ant" cx="95" cy="7" r="6" fill="#f7a21b"/>
                 <path d="M62 168 h66 l10 34 a8 8 0 0 1-8 10 H60 a8 8 0 0 1-8-10z" fill="url(#au-b)"/>
                 <rect x="78" y="150" width="34" height="22" rx="6" fill="#13254b"/>
                 <circle cx="95" cy="98" r="70" fill="url(#au-h)"/>
@@ -737,11 +743,9 @@ footer a:hover{color:var(--gold-hi)}
                 <circle cx="165" cy="100" r="13" fill="#f7a21b"/><circle cx="165" cy="100" r="6" fill="#0b1630"/>
                 <rect x="42" y="74" width="106" height="52" rx="26" fill="url(#au-v)" stroke="rgba(247,162,27,.55)" stroke-width="1.5"/>
                 <circle cx="74" cy="100" r="16" fill="url(#au-e)" opacity=".7"/><circle cx="116" cy="100" r="16" fill="url(#au-e)" opacity=".7"/>
-                <rect class="au-eye" x="64" y="92" width="20" height="16" rx="8" fill="#ffb43a"/>
-                <rect class="au-eye" x="106" y="92" width="20" height="16" rx="8" fill="#ffb43a"/>
                 <path d="M84 138 q11 6 22 0" fill="none" stroke="rgba(247,162,27,.7)" stroke-width="3" stroke-linecap="round"/>
                 <rect x="80" y="182" width="30" height="8" rx="4" fill="#f7a21b" opacity=".85"/>
-              </svg></div>
+              </svg><div class="au-ant"></div><div class="au-eyes"><i></i><i></i></div></div>
           <div class="ob a"><svg viewBox="0 0 24 24"><path d="M21 12a8.5 8.5 0 0 1-12.6 7.4L3 21l1.6-5.200A8.500 8.500 0 1 1 21 12Z"/></svg><em><svg viewBox="0 0 24 24"><path d="m6 12.500 4 4 8-9"/></svg></em></div>
           <div class="ob n"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg><em><svg viewBox="0 0 24 24"><path d="m6 12.500 4 4 8-9"/></svg></em></div>
           <div class="ob w"><svg viewBox="0 0 24 24"><path d="M6 3h9l4 4v14H6z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></svg><em><svg viewBox="0 0 24 24"><path d="m6 12.500 4 4 8-9"/></svg></em></div>
@@ -1095,7 +1099,7 @@ footer a:hover{color:var(--gold-hi)}
     $$('.rv').forEach(el => revealObs.observe(el));
   } else $$('.rv').forEach(el => el.classList.add('in'));
 
-  // ---------- Automation: one clock drives the orbit, the ticks and the task list, so nothing jumps ----------
+  // ---------- Automation: every loop is a continuous animation the browser runs by itself, so a busy page can't make it stutter ----------
   {
     const TASKS = [
       ['Support', 'After-hours enquiry answered'], ['Diary', 'Boiler service booked for Thursday'],
@@ -1103,51 +1107,51 @@ footer a:hover{color:var(--gold-hi)}
       ['Finance', 'Overdue invoice chased politely'], ['Reports', 'Monday report built from 4 systems'],
       ['People', "New starter's accounts set up"], ['Data', 'CRM and accounts synced']
     ];
-    const stage = $('#auStage'), sky = $('#auSky'), rowsEl = $('#auRows'), bot = sky.querySelector('.au-bot'), glow = sky.querySelector('.au-glow'), shade = sky.querySelector('.au-shadow');
-    const orbs = [...sky.querySelectorAll('.ob')], ticks = orbs.map(o => o.querySelector('em')), rings = [...sky.querySelectorAll('ellipse')].slice(0, 2), eyes = [...sky.querySelectorAll('.au-eye')], ant = sky.querySelector('.au-ant');
+    const stage = $('#auStage'), sky = $('#auSky'), rowsEl = $('#auRows');
+    const orbs = [...sky.querySelectorAll('.ob')], rings = [...sky.querySelectorAll('.au-rings ellipse')], trails = [...sky.querySelectorAll('.au-trail')];
     const bars = $$('#auSteps span i'), items = $$('#auSteps li');
-    const BEAT = 2800, N = orbs.length, TAU = Math.PI * 2, SHOW = 3;   // one task per beat
+    const BEAT = 2800, N = orbs.length, TAU = Math.PI * 2, loops = [];
     const cl = v => Math.max(0, Math.min(1, v)), sm = v => { v = cl(v); return v * v * v * (v * (v * 6 - 15) + 10); }, mod = (a, b) => ((a % b) + b) % b;
-    const rows = Array.from({ length: SHOW + 1 }, () => { const d = document.createElement('div'); d.className = 'au-row'; d.innerHTML = '<b></b><span></span><time></time>'; rowsEl.appendChild(d); return d; });
-    // a ribbon of light circles the head: behind it on the way round, in front of it on the way back
-    const TRAIL = 30, trail = [...sky.querySelectorAll('.au-trail')].map(sv => Array.from({ length: TRAIL }, (_, i) => { const l = document.createElementNS('http://www.w3.org/2000/svg', 'line'); l.setAttribute('stroke-width', (1 + 3 * (1 - i / TRAIL)).toFixed(2)); sv.appendChild(l); return l; }));
-    let W = 0, H = 0, RX = 0, RY = 0, CY = 0, small = false, RH = 40;
+    const loop = (el, frames, beats, from, easing) => { const a = el.animate(frames, { duration: beats * BEAT, iterations: Infinity, iterationStart: mod(from || 0, 1), easing: easing || 'linear' }); loops.push(a); return a; };
+    const sample = (n, f) => Array.from({ length: n + 1 }, (_, i) => f(i / n));
+    // jobs: one unbroken, slow roll. The first few repeat at the end so the join can't be seen
+    const list = document.createElement('div'); list.className = 'au-list';
+    for (let j = -2; j < N + 3; j++) { const [g, x] = TASKS[mod(j, N)], d = document.createElement('div'); d.className = 'au-row'; d.innerHTML = '<b class="g' + mod(mod(j, N), 3) + '">' + g + '</b><span>' + x + '</span><svg viewBox="0 0 24 24"><path d="m5 12.500 4.500 4.500L19 7"/></svg>'; list.appendChild(d); }
+    rowsEl.appendChild(list);
+    // orbit: icon k reaches the front exactly on beat k
+    let orbit = null, W = 0;
     function layout() {
-      W = sky.clientWidth; H = sky.clientHeight; small = W < 480;
-      RX = Math.min(W / 2 - (small ? 30 : 58), 270); RY = small ? 62 : 80; CY = H / 2 + (small ? 14 : 16); RH = rows[0].offsetHeight || 40;
-      rings.forEach((r, i) => { r.setAttribute('cx', W / 2); r.setAttribute('cy', CY); r.setAttribute('rx', RX * (i ? .72 : 1)); r.setAttribute('ry', RY * (i ? .72 : 1)); });
-    }
-    function draw(ms) {
-      const c = ms / BEAT, n = Math.floor(c), t = c - n;
-      // orbit: icon k reaches the front exactly on beat k
-      let near = 0;
-      orbs.forEach((o, k) => {
-        const off = mod(c - k + N / 2, N) - N / 2, a = Math.PI / 2 + off / N * TAU, depth = (Math.sin(a) + 1) / 2, sc = (small ? .5 : .62) + depth * (small ? .34 : .42);
-        o.style.transform = 'translate3d(' + (W / 2 + RX * Math.cos(a)).toFixed(2) + 'px,' + (CY + RY * Math.sin(a)).toFixed(2) + 'px,0) scale(' + sc.toFixed(4) + ')';
-        o.style.zIndex = depth > .5 ? 8 : 2; o.style.opacity = (.42 + .58 * sm(depth * 1.5)).toFixed(3);
-        const on = sm((off + .1) / .22) * (1 - sm((off - .95) / .4));
-        ticks[k].style.opacity = on.toFixed(3); ticks[k].style.transform = 'scale(' + (.5 + on * .5).toFixed(3) + ')';
-        near = Math.max(near, sm(1 - Math.abs(off) / .55));
+      W = sky.clientWidth; const H = sky.clientHeight, small = W < 480;
+      const RX = Math.min(W / 2 - (small ? 30 : 58), 270), RY = small ? 62 : 80, CY = H / 2 + (small ? 14 : 16);
+      rings.forEach((e, i) => { e.setAttribute('cx', W / 2); e.setAttribute('cy', CY); e.setAttribute('rx', RX * (i ? .72 : 1)); e.setAttribute('ry', RY * (i ? .72 : 1)); });
+      const path = sample(144, p => {
+        const a = Math.PI / 2 + p * TAU, d = (Math.sin(a) + 1) / 2;
+        return { transform: 'translate3d(' + (W / 2 + RX * Math.cos(a)).toFixed(2) + 'px,' + (CY + RY * Math.sin(a)).toFixed(2) + 'px,' + (Math.sin(a) * 20).toFixed(2) + 'px) scale(' + ((small ? .5 : .62) + d * (small ? .34 : .42)).toFixed(4) + ')', opacity: +(.42 + .58 * sm(d * 1.5)).toFixed(3) };
       });
-      const lead = c / 2 * TAU, at = i => { const a = lead - i * .045; return [W / 2 + RX * .72 * Math.cos(a), CY + RY * .72 * Math.sin(a), Math.sin(a)]; };
-      for (let i = 0; i < TRAIL; i++) {
-        const p = at(i), q2 = at(i + 1), front = sm((p[2] + .12) / .24), al = Math.pow(1 - i / TRAIL, 1.6);
-        [1 - front, front].forEach((v, z) => { const l = trail[z][i]; l.setAttribute('x1', p[0].toFixed(2)); l.setAttribute('y1', p[1].toFixed(2)); l.setAttribute('x2', q2[0].toFixed(2)); l.setAttribute('y2', q2[1].toFixed(2)); l.style.opacity = (al * v * (z ? 1 : .6)).toFixed(3); });
-      }
-      // task list: slides up one line as each icon is ticked off
-      const slide = sm(t / .34);
-      rows.forEach((r, i) => {
-        const id = n - mod(n - i, rows.length), pos = SHOW - (n - id) - slide;   // newest enters from below
-        if (r._id !== id) { r._id = id; const [g, x] = TASKS[mod(id, N)], d = new Date(Date.now() - (n - id) * 60000); r.children[0].textContent = g; r.children[0].className = 'g' + mod(id, 3); r.children[1].textContent = x; r.children[2].textContent = pad(d.getHours()) + ':' + pad(d.getMinutes()); }
-        r.style.transform = 'translate3d(0,' + (pos * RH).toFixed(2) + 'px,0)';
-        r.style.opacity = (cl(pos + 1) * cl(SHOW - pos)).toFixed(3);
+      if (orbit) orbit.forEach(a => a.effect.setKeyframes(path)); else orbit = orbs.map((o, k) => loop(o, path, N, -k / N));
+      // ribbon of light: a turning glow seen through a ring, one half behind the head and one half in front
+      const rx = RX * .72, ry = RY * .72, R = rx + 6;
+      trails.forEach((t, z) => {
+        const g = '<svg xmlns="http://www.w3.org/2000/svg" width="' + W + '" height="' + H + '"><defs><linearGradient id="g" gradientUnits="userSpaceOnUse" x1="0" x2="0" y1="' + (CY - 9) + '" y2="' + (CY + 9) + '"><stop offset="0" stop-color="#000" stop-opacity="' + (z ? 0 : .6) + '"/><stop offset="1" stop-color="#000" stop-opacity="' + (z ? 1 : 0) + '"/></linearGradient></defs><ellipse cx="' + W / 2 + '" cy="' + CY + '" rx="' + rx + '" ry="' + ry + '" fill="none" stroke="url(#g)" stroke-width="3.2"/></svg>';
+        t.style.webkitMaskImage = t.style.maskImage = 'url("data:image/svg+xml,' + encodeURIComponent(g) + '")';
+        const f = t.firstElementChild.style; f.left = (W / 2 - R) + 'px'; f.top = (CY - R) + 'px'; f.width = f.height = 2 * R + 'px'; f.transform = 'scaleY(' + (ry / rx).toFixed(4) + ')';
       });
-      // robot: floats, glances from side to side, glows as each task lands
-      const f = Math.sin(c * TAU / 2), g = Math.sin(c * TAU / 4);
-      bot.style.transform = 'translate3d(0,' + (f * -5).toFixed(2) + 'px,0) rotate(' + (g * 1.6).toFixed(2) + 'deg)'; shade.style.transform = 'scaleX(' + (1 - f * .06).toFixed(3) + ')';
-      glow.style.opacity = (.5 + near * .5).toFixed(3); glow.style.transform = 'scale(' + (1 + near * .06).toFixed(3) + ')'; ant.style.opacity = (.5 + near * .5).toFixed(3);
-      const bk = Math.abs(mod(c, 2) - 1.45), lid = bk < .04 ? .1 + .9 * bk / .04 : 1; eyes.forEach(e => e.style.transform = 'translateX(' + (g * 4).toFixed(2) + 'px) scaleY(' + lid.toFixed(2) + ')');
     }
+    layout();
+    orbs.forEach((o, k) => {
+      const off = { opacity: 0, transform: 'scale(.5)' }, on = { opacity: 1, transform: 'scale(1)' }, e = 'cubic-bezier(.4,0,.2,1)';
+      loop(o.querySelector('em'), [{ ...off, offset: 0 }, { ...off, offset: .35 / N, easing: e }, { ...on, offset: .65 / N }, { ...on, offset: 1.4 / N, easing: e }, { ...off, offset: 1.9 / N }, { ...off, offset: 1 }], N, (.5 - k) / N);
+    });
+    trails.forEach(t => loop(t.querySelector('.au-spin'), [{ transform: 'rotate(0deg)' }, { transform: 'rotate(360deg)' }], 2, .25));
+    loop(list, [{ transform: 'translate3d(0,-20px,0)' }, { transform: 'translate3d(0,' + (-20 - N * 40) + 'px,0)' }], N);
+    // robot: floats, glances from side to side, glows as each task lands
+    const wave = 'cubic-bezier(.45,.05,.55,.95)';
+    loop(sky.querySelector('.au-bot'), sample(96, p => ({ transform: 'translate3d(0,' + (Math.sin(p * TAU * 2) * -5).toFixed(3) + 'px,0) rotate(' + (Math.sin(p * TAU) * 1.6).toFixed(3) + 'deg)' })), 4);
+    loop(sky.querySelector('.au-shadow'), sample(48, p => ({ transform: 'translateZ(-28px) scaleX(' + (1 - Math.sin(p * TAU) * .06).toFixed(4) + ')' })), 2);
+    loop(sky.querySelector('.au-glow'), [{ opacity: 1, transform: 'translateZ(-30px) scale(1.06)', easing: wave }, { opacity: .55, transform: 'translateZ(-30px) scale(1)', easing: wave }, { opacity: 1, transform: 'translateZ(-30px) scale(1.06)' }], 1);
+    loop(sky.querySelector('.au-ant'), [{ opacity: 1, easing: wave }, { opacity: .5, easing: wave }, { opacity: 1 }], 1);
+    const looks = [...Array(49)].map((_, i) => i / 48).concat([.345, .3625, .38, .845, .8625, .88]).sort((a, b) => a - b);
+    loop(sky.querySelector('.au-eyes'), looks.map(p => ({ offset: p, transform: 'translateX(' + (Math.sin(p * TAU) * 3.5).toFixed(3) + 'px) scaleY(' + (p === .3625 || p === .8625 ? .1 : 1) + ')' })), 4);
     // the panel takes turns: jobs, then the numbers counting up, then the graph. The robot never leaves.
     const panes = [...stage.querySelectorAll('.au-pane')], titles = [...stage.querySelectorAll('.au-titles b')], kp = [...stage.querySelectorAll('.au-kpis span')], rsR = $('#rsR'), rsDot = $('#rsDot'), rsTip = $('#rsTip');
     const DATA = [2.5, 3.5, 4.5, 5, 6.5, 7.5, 8.5, 9.5, 10.5, 11.5, 13, 14.5], PX = DATA.map((v, k) => [k / 11 * 600, 132 - v / 16 * 120]);
@@ -1162,109 +1166,71 @@ footer a:hover{color:var(--gold-hi)}
       rsR.setAttribute('width', x.toFixed(2)); rsDot.style.left = rsTip.style.left = (p * 100).toFixed(2) + '%'; rsDot.style.top = rsTip.style.top = (y / 1.4).toFixed(2) + '%';
       rsTip.textContent = (DATA[i0] + (DATA[i0 + 1] - DATA[i0]) * (wk - i0)).toFixed(1) + ' hrs'; rsTip.style.transform = 'translate(' + (p < .5 ? 14 : 14 - (p - .5) * 2 * 28) + 'px,' + (-50 + 95 * sm((p - .3) / .4)).toFixed(1) + '%) translateX(' + (-100 * sm((p - .3) / .4)).toFixed(1) + '%)';
     }
-    const LONG = [8400, 6800, 7600], lit = [1, 0, 0], vis = [1, 0, 0], grow = [0, 0, 0];
-    let step = 0, into = 0;
-    function show(dt) {
-      into += dt; if (!reduce && into >= LONG[step]) { into -= LONG[step]; step = (step + 1) % 3; }
-      const k = reduce ? 1 : cl(dt / 480), busy = vis.some((v, i) => i !== step && v > .35);
-      for (let i = 0; i < 3; i++) {
-        const g = i === step ? 1 : 0;
-        lit[i] = g ? Math.min(1, lit[i] + k) : Math.max(0, lit[i] - k);
-        if (!g) vis[i] = Math.max(0, vis[i] - k); else if (!busy || reduce) vis[i] = Math.min(1, vis[i] + k);
-        if (g && vis[i] > .3) grow[i] = reduce ? 1 : Math.min(1, grow[i] + dt / 3800); else if (vis[i] === 0) grow[i] = 0;
-        const v = sm(vis[i]), y = (1 - v) * (g ? 12 : -12);
-        panes[i].style.opacity = v.toFixed(3); panes[i].style.transform = 'translate3d(0,' + y.toFixed(2) + 'px,0)'; panes[i].style.visibility = v < .004 ? 'hidden' : 'visible';
-        titles[i].style.opacity = v.toFixed(3);
-        items[i].style.setProperty('--on', sm(lit[i]).toFixed(3));
-        if (g) bars[i].style.transform = 'scaleX(' + (reduce ? 1 : cl(into / LONG[i])).toFixed(4) + ')';
-      }
-      numbers(sm(grow[1])); graph(sm(grow[2]));
+    const LONG = [9800, 8200, 8800]; let step = -1, bar = null, seen = false, count = 0;
+    function turn(i) {
+      step = i; [panes, titles, items].forEach(g => g.forEach((e, k) => e.classList.toggle('on', k === i)));
+      const fill = i === 1 ? numbers : i === 2 ? graph : null;
+      cancelAnimationFrame(count);
+      if (reduce) { if (fill) fill(1); bars.forEach((b, k) => { b.style.transform = 'scaleX(' + (k === i ? 1 : 0) + ')'; }); return; }
+      const old = bar; if (old) setTimeout(() => old.cancel(), 650);
+      if (old) { old.onfinish = null; old.pause(); }
+      bar = bars[i].animate([{ transform: 'scaleX(0)' }, { transform: 'scaleX(1)' }], { duration: LONG[i], fill: 'both' });
+      if (!seen) bar.pause(); bar.onfinish = () => turn((i + 1) % 3);
+      if (fill) { const mine = bar, tick = () => { if (bar !== mine) return; const p = cl((mine.currentTime - 250) / 5200); fill(sm(p)); if (p < 1) count = requestAnimationFrame(tick); }; fill(0); tick(); }
     }
-    items.forEach((e, i) => e.firstElementChild.addEventListener('click', () => { if (i === step) return; step = i; into = 0; if (reduce) show(0); }));
-    let clock = BEAT * 24, last = 0, seen = false, raf = 0;
-    layout(); draw(clock); show(0);
-    if ('ResizeObserver' in window) new ResizeObserver(() => { layout(); draw(clock); }).observe(sky);
-    function frame(now) { const dt = Math.min(50, now - (last || now)); clock += dt; last = now; draw(clock); show(dt); raf = seen ? requestAnimationFrame(frame) : 0; }
-    if (reduce) { clock += BEAT * .5; draw(clock); }
-    else {
-      const go = on => { seen = on; if (on && !raf) { last = 0; raf = requestAnimationFrame(frame); } };
-      if ('IntersectionObserver' in window) new IntersectionObserver(es => go(es[es.length - 1].isIntersecting), { threshold: .1 }).observe(stage); else go(true);
-    }
+    items.forEach((e, i) => e.firstElementChild.addEventListener('click', () => { if (i !== step) turn(i); }));
+    const run = on => { seen = on; if (reduce) return; loops.forEach(a => on ? a.play() : a.pause()); if (bar) on ? bar.play() : bar.pause(); };
+    turn(0);
+    if (reduce) loops.forEach(a => { a.pause(); a.currentTime = BEAT * .3; });
+    else if ('IntersectionObserver' in window) new IntersectionObserver(es => run(es[es.length - 1].isIntersecting), { threshold: 0 }).observe(stage); else run(true);
+    if ('ResizeObserver' in window) new ResizeObserver(() => { if (sky.clientWidth !== W) layout(); }).observe(sky);
   }
 
-  // ---------- BoshUp!: cycle all three films ----------
-  const vids = $$('#buVideos video'), vdots = $$('#vdots button');
-  let vi = 0;
-  function playV(i) {
-    vids.forEach((v, k) => { v.classList.toggle('on', k === i); if (k !== i) { v.pause(); } });
-    vdots.forEach((d, k) => d.classList.toggle('on', k === i));
-    vi = i; const v = vids[i];
-    const dur = (isFinite(v.duration) && v.duration > 0 ? v.duration : 8) * 1000;
-    vdots[i].style.setProperty('--vd', dur + 'ms');
-    const dEl = vdots[i]; dEl.classList.remove('on'); dEl.offsetWidth; dEl.classList.add('on');
-    if (reduce) return;
-    v.preload = 'auto'; v.currentTime = 0;
-    const pr = v.play(); if (pr && pr.catch) pr.catch(() => {});
-    clearTimeout(window.__vt); window.__vt = setTimeout(() => playV((vi + 1) % vids.length), dur);
-  }
-  vids.forEach(v => v.addEventListener('ended', () => { clearTimeout(window.__vt); playV((vi + 1) % vids.length); }));
-  vdots.forEach((d, k) => d.addEventListener('click', () => playV(k)));
-  if ('IntersectionObserver' in window) {
-    let started = false;
-    const vObs = new IntersectionObserver(es => es.forEach(e => {
-      if (e.isIntersecting) { if (!started) { started = true; playV(0); } else if (!reduce) vids[vi].play().catch(() => {}); }
-      else vids[vi].pause();
-    }), { threshold: .2 });
-    vObs.observe($('#buVideos'));
-  } else playV(0);
-  // ---------- Hero: four scenes, each gliding softly over the last ----------
-  {
-    const hs = $$('.hero-media .hs'), hv = hs.map(h => h.querySelector('video')), chips = $$('#chapters li');
-    const GLIDE = 1500, EASE = 'cubic-bezier(.6,0,.16,1)';
-    const big = window.innerWidth > 1000 && window.innerWidth * (window.devicePixelRatio || 1) > 1500;
-    let cur = 0, busy = false;
-    const go = v => { const p = v.play(); if (p && p.catch) p.catch(() => {}); };
-    const load = i => {
-      const v = hv[i]; if (v.dataset.set) return; v.dataset.set = 1;
-      if (big) v.addEventListener('error', () => { v.src = v.dataset.sd; v.load(); if (i === cur && !reduce) go(v); }, { once: true });
-      v.preload = 'auto'; v.src = big ? v.dataset.hd : v.dataset.sd; v.load();
+  // ---------- Films: play once, then crossfade while both are still moving (same timing as the BoshUp! page) ----------
+  function films(area, boxes, vs, onShow, pick) {
+    const LEAD = 1.05, N = vs.length; let cur = -1, seen = false, began = false;
+    const run = v => { const p = v.play(); if (p && p.catch) p.catch(() => {}); };
+    const load = v => {
+      if (v.dataset.set) return; v.dataset.set = 1; v.preload = 'auto';
+      if (pick) { v.src = pick(v); v.addEventListener('error', () => { if (v.dataset.sd && v.getAttribute('src') !== v.dataset.sd) { v.src = v.dataset.sd; if (vs[cur] === v && seen && !reduce) run(v); } }); }
+      else v.load();
     };
-    function chapter(i) {
-      const d = hv[i].duration || 4.2;
-      chips.forEach((ch, k) => {
-        ch.classList.toggle('on', k === i); ch.classList.toggle('done', k < i);
-        if (k === i) {
-          ch.style.setProperty('--cd', Math.max(800, d * 1000 - GLIDE * .75) + 'ms');
-          const b = ch.querySelector('span'); b.style.animation = 'none'; b.offsetWidth; b.style.animation = '';
-        }
-      });
+    function show(i) {
+      const old = vs[cur], v = vs[i]; cur = i;
+      boxes.forEach((b, k) => b.classList.toggle('on', k === i));
+      if (old && old !== v) setTimeout(() => { if (vs[cur] !== old) { old.pause(); old.currentTime = 0; } }, 1000);
+      if (v.currentTime > .05) v.currentTime = 0;
+      if (seen && !reduce) run(v);
+      const len = () => onShow(i, Math.max(1000, ((v.duration || 6) - LEAD) * 1000));
+      len(); if (!v.duration) v.addEventListener('loadedmetadata', () => { if (vs[cur] === v) len(); }, { once: true });
     }
-    function next() {
-      if (busy) return;
-      const n = (cur + 1) % hs.length, a = hs[cur], b = hs[n];
-      if (hv[n].readyState < 3) { load(n); return; } // not here yet: hold this scene, the check below tries again
-      busy = true; b.classList.add('in'); go(hv[n]); chapter(n);
-      const o = { duration: GLIDE, easing: EASE, fill: 'both' };
-      const an = [
-        b.animate([{ transform: 'translate3d(76.9231%,0,0)' }, { transform: 'translate3d(0,0,0)' }], o),
-        hv[n].animate([{ transform: 'translate3d(-84%,0,0)' }, { transform: 'translate3d(0,0,0)' }], o),
-        hv[cur].animate([{ transform: 'translate3d(0,0,0)' }, { transform: 'translate3d(-9%,0,0)' }], o)
-      ];
-      an[0].onfinish = () => {
-        b.classList.add('on'); b.classList.remove('in'); a.classList.remove('on');
-        an.forEach(x => x.cancel());
-        hv[cur].pause(); hv[cur].currentTime = 0;
-        cur = n; busy = false; load((n + 1) % hs.length);
-      };
+    function check() {
+      const v = vs[cur]; if (!seen || reduce || !v || !v.duration || v.currentTime < v.duration - LEAD) return;
+      const n = (cur + 1) % N; load(vs[n]);
+      if (vs[n].readyState >= 3) show(n);       // if the next one is still arriving, hold this one
     }
-    load(0);
-    if (!reduce) {
-      go(hv[0]); chapter(0);
-      hv[0].addEventListener('loadedmetadata', () => { if (cur === 0 && !busy) chapter(0); }, { once: true });
-      hv[0].addEventListener('playing', () => load(1), { once: true });
-      // the glide starts while the scene is still moving, so nothing freezes
-      setInterval(() => { const v = hv[cur]; if (!document.hidden && v.duration && v.duration - v.currentTime < GLIDE * .75 / 1000) next(); }, 80);
-    } else { hv[0].removeAttribute('autoplay'); hv[0].pause(); }
+    setInterval(check, 60);
+    const see = on => {
+      seen = on;
+      if (!began) { if (!on) return; began = true; load(vs[0]); show(0); if (!reduce) vs[0].addEventListener('playing', () => vs.forEach(load), { once: true }); return; }
+      if (on && !reduce) run(vs[cur]); else vs[cur].pause();
+    };
+    if ('IntersectionObserver' in window) new IntersectionObserver(es => see(es[es.length - 1].isIntersecting), { threshold: .05 }).observe(area); else see(true);
+    return i => { load(vs[i]); show(i); };
+  }
+  {
+    const vids = $$('#buVideos video'), dots = $$('#vdots button');
+    const go = films($('#buVideos'), vids, vids, (i, ms) => dots.forEach((d, k) => { d.classList.remove('on'); if (k === i) { d.style.setProperty('--vd', ms + 'ms'); d.offsetWidth; d.classList.add('on'); } }));
+    dots.forEach((d, k) => d.addEventListener('click', () => go(k)));
+  }
+  // ---------- Top of the page: four scenes ----------
+  {
+    const boxes = $$('.hero-media .hs'), chips = $$('#chapters li');
+    const big = window.innerWidth > 1000 && window.innerWidth * (window.devicePixelRatio || 1) > 1500;
+    films($('.hero-media'), boxes, boxes.map(b => b.querySelector('video')), (i, ms) => chips.forEach((ch, k) => {
+      ch.classList.toggle('on', k === i); ch.classList.toggle('done', k < i);
+      if (k === i) { ch.style.setProperty('--cd', ms + 'ms'); const b = ch.querySelector('span'); b.style.animation = 'none'; b.offsetWidth; b.style.animation = ''; }
+    }), v => big ? v.dataset.hd : v.dataset.sd);
   }
 
   // ---------- Forms: Netlify in the background, email as a fallback ----------

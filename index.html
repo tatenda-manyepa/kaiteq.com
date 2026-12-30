@@ -674,7 +674,7 @@ footer a:hover{color:var(--gold-hi)}
   <div class="hero">
     <div class="wrap">
       <div class="hero-card">
-        <div class="hero-media" aria-hidden="true">
+        <div class="hero-media" data-speed="1.25" aria-hidden="true">
           <!-- Five short scenes: Listen > Design > Build > Launch > Celebrate. The Busywork (the paper creature) shrinks in each one -->
           <div class="hs on"><video muted playsinline preload="auto" poster="assets/kaiteq-1-listen.jpg" data-sd="assets/kaiteq-1-listen.mp4" data-hd="assets/kaiteq-1-listen-1080.mp4"></video></div>
           <div class="hs"><video muted playsinline preload="none" poster="assets/kaiteq-2-design.jpg" data-sd="assets/kaiteq-2-design.mp4" data-hd="assets/kaiteq-2-design-1080.mp4"></video></div>
@@ -1195,7 +1195,8 @@ footer a:hover{color:var(--gold-hi)}
   // ---------- Films: play once, then crossfade while both are still moving (same timing as the BoshUp! page) ----------
   function films(area, boxes, vs, onShow, pick) {
     const LEAD = 1.05, N = vs.length; let cur = -1, seen = false, began = false, due = 0, tried = 0, at = 0, moved = 0;
-    const run = v => { const p = v.play(); if (p && p.catch) p.catch(() => {}); };
+    const rate = () => +area.dataset.speed || 1, lead = () => rate() === 1 ? LEAD : .95 * rate();
+    const run = v => { v.defaultPlaybackRate = v.playbackRate = rate(); const p = v.play(); if (p && p.catch) p.catch(() => {}); };
     const load = v => {
       if (v.dataset.set) return; v.dataset.set = 1; v.preload = 'auto';
       if (pick) { v.src = pick(v); v.addEventListener('error', () => { if (v.dataset.sd && v.getAttribute('src') !== v.dataset.sd) { v.src = v.dataset.sd; if (vs[cur] === v && seen && !reduce) run(v); } }); }
@@ -1214,7 +1215,7 @@ footer a:hover{color:var(--gold-hi)}
       if (old && old !== v) setTimeout(() => { if (vs[cur] !== old) { old.pause(); old.currentTime = 0; } }, 1000);
       if (v.currentTime > .05) v.currentTime = 0;
       if (seen && !reduce) run(v);
-      const len = () => onShow(i, Math.max(1000, ((v.duration || 6) - LEAD) * 1000));
+      const len = () => onShow(i, Math.max(1000, ((v.duration || 6) - lead()) / rate() * 1000));
       len(); if (!v.duration) v.addEventListener('loadedmetadata', () => { if (vs[cur] === v) len(); }, { once: true });
     }
     function check() {
@@ -1224,7 +1225,7 @@ footer a:hover{color:var(--gold-hi)}
       if (v.paused && !v.ended && Date.now() - tried > 1200) { tried = Date.now(); run(v); }
       if (!v.duration || v.currentTime < .8) return;
       const n = (cur + 1) % N; prime(n);
-      if (v.currentTime < v.duration - LEAD) return;
+      if (v.currentTime < v.duration - lead()) return;
       due = due || Date.now();
       if (vs[n].readyState >= 3 || Date.now() - due > 2500) show(n);   // if it is still arriving, wait a moment, then move on with its still picture
     }

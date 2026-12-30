@@ -959,9 +959,11 @@ form button[disabled]{opacity:.7;cursor:progress}
           <input type="hidden" name="form-name" value="enquiry">
           <input type="hidden" name="subject" value="New website enquiry (%{submissionId})">
           <p class="hp"><label>Leave blank <input name="bot-field" tabindex="-1" autocomplete="off"></label></p>
-          <div class="f"><label for="n">Your name</label><input id="n" name="name" autocomplete="name" required></div>
+          <div class="f"><label for="n">First name</label><input id="n" name="first_name" autocomplete="given-name" maxlength="60" required></div>
+          <div class="f"><label for="ln">Last name</label><input id="ln" name="last_name" autocomplete="family-name" maxlength="60" required></div>
           <div class="f"><label for="e">Email</label><input id="e" name="email" type="email" autocomplete="email" required></div>
-          <div class="f"><label for="c">Business name</label><input id="c" name="business" autocomplete="organization"></div>
+          <div class="f"><label for="p">Phone number (optional)</label><input id="p" name="phone" type="tel" inputmode="tel" autocomplete="tel" maxlength="30" pattern="[+\(]?[0-9][0-9 \(\).+\-]{8,}" title="Please enter a full phone number, such as 07700 900123"></div>
+          <div class="f"><label for="c">Business name (optional)</label><input id="c" name="business" autocomplete="organization"></div>
           <div class="f"><label for="t">I'm interested in</label>
             <select id="t" name="interest">
               <option>Custom software</option>

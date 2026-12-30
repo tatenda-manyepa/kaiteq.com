@@ -647,6 +647,11 @@ footer a:hover{color:var(--gold-hi)}
 @media (min-width:1001px){.hero-copy h1,.hero-copy .lead{text-shadow:0 1px 18px rgba(11,22,48,.75),0 0 3px rgba(11,22,48,.55)}}
 @media (max-width:480px){.chapters{gap:5px;flex-wrap:nowrap}.chapters li{padding:7px 9px 9px;font-size:12px;white-space:nowrap}}
 .hero-media .hs{position:absolute;inset:0;opacity:0;visibility:hidden;transition:opacity .9s cubic-bezier(.4,0,.2,1),visibility 0s .9s}
+.form-err{grid-column:1/-1;margin:4px 0 0;padding:12px 16px;border-radius:12px;background:#fdecea;color:#8a1f17;font-size:15px;line-height:1.5}
+.form-err[hidden]{display:none}
+.form-err a{color:inherit;font-weight:600;text-decoration:underline}
+.form-err.on-dark{margin-top:12px}
+form button[disabled]{opacity:.7;cursor:progress}
 .hero-media .hs.pre{visibility:visible}
 .hero-media .hs.on{opacity:1;visibility:visible;z-index:1;transition:opacity .9s cubic-bezier(.4,0,.2,1)}
 .hero-media .hs video{opacity:1;transition:none}
@@ -808,11 +813,13 @@ footer a:hover{color:var(--gold-hi)}
           </ul>
           <form class="waitlist" name="boshup-waitlist" method="POST" data-netlify="true" netlify-honeypot="bot-field" data-ajax>
             <input type="hidden" name="form-name" value="boshup-waitlist">
+            <input type="hidden" name="subject" value="New BoshUp! early access sign-up (%{submissionId})">
             <p class="hp"><label>Leave blank <input name="bot-field" tabindex="-1" autocomplete="off"></label></p>
             <label for="wl-email" class="hp">Email address</label>
             <input id="wl-email" type="email" name="email" placeholder="Your email" required>
             <button class="btn" type="submit">Get early access</button>
           </form>
+          <p class="form-err on-dark" role="alert" hidden></p>
           <p class="wl-note" data-msg>Be first to know when it launches. No spam, just the launch email.</p>
           <div class="vdots-wrap"><div class="vdots" id="vdots"><button class="on" aria-label="Show film 1"></button><button aria-label="Show film 2"></button><button aria-label="Show film 3"></button></div></div>
         </div>
@@ -950,6 +957,7 @@ footer a:hover{color:var(--gold-hi)}
         </div>
         <form class="enq" name="enquiry" method="POST" data-netlify="true" netlify-honeypot="bot-field" data-ajax>
           <input type="hidden" name="form-name" value="enquiry">
+          <input type="hidden" name="subject" value="New website enquiry (%{submissionId})">
           <p class="hp"><label>Leave blank <input name="bot-field" tabindex="-1" autocomplete="off"></label></p>
           <div class="f"><label for="n">Your name</label><input id="n" name="name" autocomplete="name" required></div>
           <div class="f"><label for="e">Email</label><input id="e" name="email" type="email" autocomplete="email" required></div>
@@ -969,6 +977,7 @@ footer a:hover{color:var(--gold-hi)}
             <button class="btn btn-gold" type="submit">Send message
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></button>
           </div>
+          <p class="form-err" role="alert" hidden></p>
           <div class="thanks" data-msg><h3>Thanks, we've got it.</h3><p>We'll be in touch within one working day.</p></div>
         </form>
       </div>
@@ -1253,10 +1262,17 @@ footer a:hover{color:var(--gold-hi)}
     }), v => big ? v.dataset.hd : v.dataset.sd);
   }
 
-  // ---------- Forms: Netlify in the background, email as a fallback ----------
+  // ---------- Forms: sent to Netlify in the background, which emails hello@kai-teq.com ----------
   $$('form[data-ajax]').forEach(f => {
     f.addEventListener('submit', ev => {
       ev.preventDefault();
+      const btn = f.querySelector('button[type=submit]'); if (btn.disabled) return;
+      const err = f.querySelector('.form-err') || f.parentNode.querySelector('.form-err'), label = btn.innerHTML;
+      const fail = html => { err.innerHTML = html; err.hidden = false; };
+      err.hidden = true;
+      // the GitHub test copy has nowhere to send messages: only the real site can
+      if (/\.github\.io$/.test(location.hostname)) { fail('This is the test copy of our site, so nothing was sent. Please use the form at <a href="https://kai-teq.com/#contact">kai-teq.com</a>.'); return; }
+      btn.disabled = true; btn.textContent = 'Sending\u2026';
       const data = new URLSearchParams(new FormData(f)).toString();
       const done = () => {
         if (f.classList.contains('waitlist')) {
@@ -1269,12 +1285,8 @@ footer a:hover{color:var(--gold-hi)}
       };
       fetch('/', { method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, body: data })
         .then(r => { if (!r.ok) throw 0; done(); })
-        .catch(() => {
-          const body = [];
-          new FormData(f).forEach((v, k) => { if (k !== 'form-name' && k !== 'bot-field' && v) body.push(k + ': ' + v); });
-          const subj = f.getAttribute('name') === 'enquiry' ? 'Website enquiry' : 'BoshUp! early access';
-          window.location.href = 'mailto:hello@kai-teq.com?subject=' + encodeURIComponent(subj) + '&body=' + encodeURIComponent(body.join('\n'));
-        });
+        .catch(() => fail('Sorry, that didn\'t send. Please try again, or email us at <a href="mailto:hello@kai-teq.com">hello@kai-teq.com</a>.'))
+        .finally(() => { btn.disabled = false; btn.innerHTML = label; });
     });
   });
 }

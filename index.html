@@ -112,8 +112,8 @@ section{padding:110px 0}
 .hero-media video.on{opacity:1}
 @keyframes drift{from{transform:scale(1)}to{transform:scale(1.04)}}
 .hero-card::before{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:
-  linear-gradient(90deg,rgba(11,22,48,.97) 0%,rgba(11,22,48,.92) 34%,rgba(11,22,48,.62) 60%,rgba(11,22,48,.3) 100%),
-  linear-gradient(0deg,rgba(11,22,48,.75),transparent 45%)}
+  linear-gradient(90deg,rgba(11,22,48,.96) 0%,rgba(11,22,48,.88) 30%,rgba(11,22,48,.38) 52%,rgba(11,22,48,0) 72%),
+  linear-gradient(0deg,rgba(11,22,48,.55),transparent 32%)}
 .hero-copy{position:relative;z-index:2;max-width:600px}
 .hero h1{font-size:clamp(38px,4.6vw,60px);margin:22px 0;letter-spacing:-.03em}
 .hero h1 em{font-style:normal;color:var(--gold)}
@@ -644,6 +644,8 @@ footer a:hover{color:var(--gold-hi)}
 }
 
 /* ---------- Films: the BoshUp! crossfade (0.9s, same easing) ---------- */
+@media (min-width:1001px){.hero-copy h1,.hero-copy .lead{text-shadow:0 1px 18px rgba(11,22,48,.75),0 0 3px rgba(11,22,48,.55)}}
+@media (max-width:480px){.chapters{gap:5px;flex-wrap:nowrap}.chapters li{padding:7px 9px 9px;font-size:12px;white-space:nowrap}}
 .hero-media .hs{position:absolute;inset:0;opacity:0;visibility:hidden;transition:opacity .9s cubic-bezier(.4,0,.2,1),visibility 0s .9s}
 .hero-media .hs.on{opacity:1;visibility:visible;z-index:1;transition:opacity .9s cubic-bezier(.4,0,.2,1)}
 .hero-media .hs video{opacity:1;transition:none}
@@ -672,11 +674,12 @@ footer a:hover{color:var(--gold-hi)}
     <div class="wrap">
       <div class="hero-card">
         <div class="hero-media" aria-hidden="true">
-          <!-- Four short scenes: Listen > Design > Build > Celebrate, crossfading exactly as on the BoshUp! page -->
-          <div class="hs on"><video muted playsinline preload="auto" poster="assets/kaiteq-story.jpg" data-sd="assets/kaiteq-scene-1.mp4" data-hd="assets/kaiteq-scene-1-1080.mp4"></video></div>
-          <div class="hs"><video muted playsinline preload="none" data-sd="assets/kaiteq-scene-2.mp4" data-hd="assets/kaiteq-scene-2-1080.mp4"></video></div>
-          <div class="hs"><video muted playsinline preload="none" data-sd="assets/kaiteq-scene-3.mp4" data-hd="assets/kaiteq-scene-3-1080.mp4"></video></div>
-          <div class="hs"><video muted playsinline preload="none" data-sd="assets/kaiteq-scene-4.mp4" data-hd="assets/kaiteq-scene-4-1080.mp4"></video></div>
+          <!-- Five short scenes: Listen > Design > Build > Launch > Celebrate. The Busywork (the paper creature) shrinks in each one -->
+          <div class="hs on"><video muted playsinline preload="auto" poster="assets/kaiteq-1-listen.jpg" data-sd="assets/kaiteq-1-listen.mp4" data-hd="assets/kaiteq-1-listen-1080.mp4"></video></div>
+          <div class="hs"><video muted playsinline preload="none" data-sd="assets/kaiteq-2-design.mp4" data-hd="assets/kaiteq-2-design-1080.mp4"></video></div>
+          <div class="hs"><video muted playsinline preload="none" data-sd="assets/kaiteq-3-build.mp4" data-hd="assets/kaiteq-3-build-1080.mp4"></video></div>
+          <div class="hs"><video muted playsinline preload="none" data-sd="assets/kaiteq-4-launch.mp4" data-hd="assets/kaiteq-4-launch-1080.mp4"></video></div>
+          <div class="hs"><video muted playsinline preload="none" data-sd="assets/kaiteq-5-celebrate.mp4" data-hd="assets/kaiteq-5-celebrate-1080.mp4"></video></div>
         </div>
         <div class="hero-copy">
           <span class="eyebrow dark">Software studio</span>
@@ -691,6 +694,7 @@ footer a:hover{color:var(--gold-hi)}
             <li data-c="listen"><b>Listen</b><span></span></li>
             <li data-c="design"><b>Design</b><span></span></li>
             <li data-c="build"><b>Build</b><span></span></li>
+            <li data-c="launch"><b>Launch</b><span></span></li>
             <li data-c="celebrate"><b>Celebrate</b><span></span></li>
           </ol>
         </div>
@@ -1223,7 +1227,7 @@ footer a:hover{color:var(--gold-hi)}
     const go = films($('#buVideos'), vids, vids, (i, ms) => dots.forEach((d, k) => { d.classList.remove('on'); if (k === i) { d.style.setProperty('--vd', ms + 'ms'); d.offsetWidth; d.classList.add('on'); } }));
     dots.forEach((d, k) => d.addEventListener('click', () => go(k)));
   }
-  // ---------- Top of the page: four scenes ----------
+  // ---------- Top of the page: five scenes ----------
   {
     const boxes = $$('.hero-media .hs'), chips = $$('#chapters li');
     const big = window.innerWidth > 1000 && window.innerWidth * (window.devicePixelRatio || 1) > 1500;

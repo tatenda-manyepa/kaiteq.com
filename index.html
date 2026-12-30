@@ -26,7 +26,7 @@
 /*
   VOICE   calm, assured, corporate with a quiet futuristic edge
   IDEA    a control room: glass panels over a live network of automations
-  PICTURE hero film (Listen > Design > Build > Celebrate) with captions; "possibilities" stage: Connect > Automate > Results > Way forward
+  PICTURE hero scenes (Listen > Design > Build > Celebrate) with captions; "possibilities" stage: Connect > Automate > Results > Way forward
   COLOUR  midnight navy, rich solid amber, mist
   TYPE    Bricolage Grotesque for the KAI-TEQ wordmark only, Manrope headings, Inter body
 */
@@ -360,6 +360,102 @@ section{padding:110px 0}
 .tile.feature h2{font-size:clamp(30px,3.2vw,44px);margin:18px 0 14px}
 .tile.feature p{color:var(--mist-txt);font-size:17px;margin-bottom:28px}
 .tile.feature .btn{align-self:flex-start}
+/* ---------- Services: short cards that stack as you scroll ---------- */
+.stack{gap:22px}
+.mod{position:sticky;top:calc(110px + var(--i) * 16px);grid-template-columns:.9fr 1.1fr;gap:24px;align-items:center;padding:22px 26px;min-height:128px;background:linear-gradient(160deg,#1a3161,#10203f);backdrop-filter:none;-webkit-backdrop-filter:none;box-shadow:0 -14px 30px -18px rgba(4,9,22,.75),inset 0 1px 0 rgba(255,255,255,.08);transform-origin:50% 0;will-change:transform}
+.mod>div:first-child{display:grid;grid-template-columns:auto 1fr;column-gap:16px;align-items:center}
+.mod .ico{width:46px;height:46px;margin:0;grid-row:span 2}
+.mod h3{font-size:19px;align-self:end}
+.mod .sub{margin-top:2px;align-self:start}
+.mods{align-items:center;padding:70px 60px}
+@media(max-width:1000px){.mods{padding:56px 36px}}
+@media(max-width:800px){.mod{grid-template-columns:1fr;gap:12px}}
+@media(max-width:600px){.mods{padding:44px 20px}.stack{gap:16px}.mod{padding:20px;min-height:176px;align-content:center;top:calc(84px + var(--i) * 12px)}}
+/* ---------- Automation scene ---------- */
+.au{display:grid;grid-template-columns:.8fr 1.2fr;gap:56px;align-items:center}
+.au .sec-head{margin-bottom:30px}
+.au .sec-head h2{margin-bottom:0;font-size:clamp(30px,3.2vw,44px)}
+.au-steps{list-style:none;display:grid;gap:6px}
+.au-steps li{--on:0}
+.au-steps button{position:relative;display:block;width:100%;padding:14px 0 18px;border:0;background:none;font:inherit;color:inherit;text-align:left;cursor:pointer;opacity:calc(.62 + var(--on) * .38)}
+.au-steps button:focus-visible{outline:2px solid var(--gold);outline-offset:4px;border-radius:6px}
+.au-steps b{font-family:var(--display);font-size:19px;display:block}
+.au-steps em{display:block;font-style:normal;color:var(--steel);font-size:15.5px;margin-top:2px}
+.au-steps span{position:absolute;left:0;right:0;bottom:0;height:2px;border-radius:2px;background:rgba(15,27,50,.09);overflow:hidden}
+.au-steps i{position:absolute;inset:0;background:var(--gold);transform:scaleX(0);transform-origin:left;opacity:var(--on)}
+.au-stage{position:relative;border-radius:28px;overflow:hidden;padding:0 16px 16px}
+.au-sky{position:relative;height:370px}
+.au-rings{position:absolute;inset:0;width:100%;height:100%}
+.au-rings ellipse{fill:none;stroke:rgba(15,27,50,.16);stroke-width:1.3;stroke-dasharray:3 6}
+.au-rings ellipse+ellipse{stroke:rgba(247,162,27,.4);stroke-dasharray:none}
+.au-trail{position:absolute;inset:0;width:100%;height:100%;z-index:3;pointer-events:none}
+.au-trail.front{z-index:6}
+.au-trail line{stroke:var(--gold)}
+.au-glow{position:absolute;left:calc(50% - 170px);top:calc(50% - 175px);width:340px;height:340px;border-radius:50%;background:radial-gradient(circle,rgba(247,162,27,.28),rgba(140,196,255,.14) 48%,transparent 70%)}
+.au-bot{position:absolute;z-index:5;left:calc(50% - 82px);top:calc(50% - 116px);width:164px;transform-origin:50% 90%;will-change:transform}
+.au-bot svg{width:100%;height:auto;overflow:visible}
+.au-eye{transform-box:fill-box;transform-origin:center}
+.au-shadow{position:absolute;left:calc(50% - 66px);top:calc(50% + 84px);width:132px;height:18px;border-radius:50%;background:radial-gradient(ellipse,rgba(11,22,48,.26),transparent 70%)}
+.ob{position:absolute;left:-30px;top:-30px;width:60px;height:60px;border-radius:17px;display:grid;place-items:center;will-change:transform;box-shadow:0 16px 28px -14px rgba(11,22,48,.55)}
+.ob svg{width:27px;height:27px;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.ob.n{background:linear-gradient(150deg,var(--mid-3),var(--mid))}.ob.n>svg{stroke:var(--gold)}
+.ob.a{background:var(--gold)}.ob.a>svg{stroke:var(--mid)}
+.ob.w{background:#fff}.ob.w>svg{stroke:var(--mid)}
+.ob em{position:absolute;right:-7px;top:-7px;width:23px;height:23px;border-radius:50%;background:#14806f;display:grid;place-items:center;opacity:0;box-shadow:0 0 0 2px #fff}
+.ob em svg{width:15px;height:15px;stroke:#fff;stroke-width:3}
+.au-tools{position:relative;z-index:9;text-align:center;padding:0 6px 18px;font-size:15px;font-weight:600;color:var(--ink-2)}
+.au-feed{position:relative;z-index:9;border-radius:18px;background:linear-gradient(160deg,var(--mid-2),var(--mid));color:#fff;padding:14px 18px 10px}
+.au-head{display:flex;align-items:center;gap:9px;font-size:13.5px;padding-bottom:11px;border-bottom:1px solid rgba(255,255,255,.1)}
+.au-head i{flex:none;width:8px;height:8px;border-radius:50%;background:var(--gold)}
+.au-titles{flex:1;display:grid}
+.au-titles b{grid-area:1/1;font-weight:600;opacity:0}
+.au-titles b:first-child{opacity:1}
+.au-head small{font-size:12.5px;font-weight:500;color:var(--mist-txt)}
+.au-panes{position:relative;height:128px;margin-top:6px}
+.au-pane{position:absolute;inset:0;will-change:opacity,transform}
+.au-pane+.au-pane{opacity:0;visibility:hidden}
+.au-rows{height:120px;overflow:hidden}
+.au-kpis{display:grid;grid-template-columns:repeat(4,auto);justify-content:space-between;align-items:center;gap:8px 14px}
+.au-kpis strong{display:block;font-family:var(--display);font-size:30px;line-height:1.15;letter-spacing:-.03em;white-space:nowrap;font-variant-numeric:tabular-nums}
+.au-kpis small{display:block;font-size:13px;color:var(--mist-txt);margin-top:4px}
+.au-graph{display:grid;grid-template-rows:1fr auto;gap:6px;padding:8px 0 2px}
+.au-plot{position:relative;margin:0 7px}
+.au-plot svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.au-plot i{position:absolute;width:12px;height:12px;margin:-6px;border-radius:50%;background:var(--gold);box-shadow:0 0 0 4px rgba(247,162,27,.25)}
+.au-plot u{position:absolute;text-decoration:none;white-space:nowrap;background:#fff;color:var(--mid);font-size:12.5px;font-weight:700;padding:3px 9px;border-radius:7px;font-variant-numeric:tabular-nums}
+.au-axis{display:flex;justify-content:space-between;font-size:12.5px;color:var(--mist-txt)}
+.au-row{position:absolute;left:0;right:0;top:0;height:40px;display:grid;grid-template-columns:78px 1fr auto;gap:14px;align-items:center;font-size:14px;will-change:transform}
+.au-row b{font-size:12px;font-weight:700;text-align:center;padding:4px 0;border-radius:7px;color:var(--mid)}
+.au-row .g0{background:var(--gold)}.au-row .g1{background:var(--teal)}.au-row .g2{background:var(--sky)}
+.au-row span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:#e6ecf6}
+.au-row time{font-size:12.5px;color:var(--mist-txt);font-variant-numeric:tabular-nums}
+@media(max-width:1000px){.au{grid-template-columns:1fr;gap:34px}.au-steps{grid-template-columns:repeat(3,1fr);gap:20px}}
+@media(max-width:600px){
+  .au-steps{gap:12px}.au-steps button{padding:10px 0 12px}.au-steps b{font-size:16px}.au-steps em{display:none}
+  .au-stage{border-radius:22px;padding:0 10px 10px}
+  .au-sky{height:300px}
+  .au-bot{width:132px;left:calc(50% - 66px);top:calc(50% - 96px)}
+  .au-shadow{top:calc(50% + 66px)}
+  .au-tools{font-size:14px;padding-bottom:15px}
+  .au-kpis{grid-template-columns:1fr 1fr;justify-content:stretch}.au-kpis strong{font-size:24px}.au-kpis small{margin-top:0}
+  .au-feed{padding:13px 12px 8px}
+  .au-row{grid-template-columns:66px 1fr;gap:10px;font-size:13px}.au-row time{display:none}
+}
+/* ---------- Why, inside How we work ---------- */
+.why{list-style:none;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;margin-top:38px;padding-top:34px;border-top:1px solid rgba(255,255,255,.1)}
+.why li{display:flex;gap:14px}
+.why svg{flex:none;width:24px;height:24px;margin-top:1px;stroke:var(--gold);fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.why b{font-family:var(--display);font-size:16.5px}
+.why p{color:var(--mist-txt);font-size:14.5px;line-height:1.5;margin-top:3px}
+.proc{padding:64px 60px 56px}
+.proc .sec-head{margin-bottom:34px}
+.proc .step .num{font-size:58px;margin-bottom:16px}
+.mods{grid-template-columns:.75fr 1.25fr}
+#services,#process{padding-bottom:0}
+#process{padding-top:22px!important}
+#process+section{padding-top:110px!important}
+@media(max-width:1000px){.mods{grid-template-columns:1fr}.why{grid-template-columns:1fr 1fr;gap:26px}.proc{padding:52px 36px}}
+@media(max-width:600px){.proc{padding:44px 20px}.proc .steps{grid-template-columns:1fr;gap:10px}.proc .step{padding:20px;display:grid;grid-template-columns:auto 1fr;column-gap:18px}.proc .step .num{font-size:40px;margin:0;grid-row:span 2;min-width:50px}.proc .step h3{margin-bottom:4px}.why{grid-template-columns:1fr;gap:20px}#process+section{padding-top:76px!important}}
 /* ---------- Giving back ---------- */
 .giving{display:grid;grid-template-columns:1.15fr .85fr;gap:56px;align-items:center;padding:56px 60px}
 .giving h2{font-size:clamp(28px,3vw,40px);margin:18px 0 14px}
@@ -533,10 +629,18 @@ footer a:hover{color:var(--gold-hi)}
   /* film starts below the fixed header, so the header never covers heads */
   .hero-media{top:var(--navh)}
   /* show the whole frame; any spare width becomes navy on the left, where the headline sits */
-  .hero-media video{object-fit:contain;object-position:right center;background:var(--mid);
-    -webkit-mask-image:linear-gradient(90deg,transparent 0,#000 18%);mask-image:linear-gradient(90deg,transparent 0,#000 18%)}
+  .hero-media{-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 18%);mask-image:linear-gradient(90deg,transparent 0,#000 18%)}
+  .hero-media video{object-fit:contain;object-position:right center;background:var(--mid)}
   .hero-card{height:auto;min-height:calc(var(--navh) + min(100svh - var(--navh), 56.25vw));max-height:none}
 }
+
+/* ---------- Hero scenes: a soft-edged glide from one to the next ---------- */
+/* .hs is a window with a feathered left edge; it travels across while the picture inside barely drifts */
+.hero-media .hs{position:absolute;top:0;bottom:0;left:-30%;width:130%;visibility:hidden;z-index:0;overflow:hidden;
+  -webkit-mask-image:linear-gradient(90deg,transparent 0,rgba(0,0,0,.5) 11.5%,#000 23%);mask-image:linear-gradient(90deg,transparent 0,rgba(0,0,0,.5) 11.5%,#000 23%)}
+.hero-media .hs.on{visibility:visible;z-index:1}
+.hero-media .hs.in{visibility:visible;z-index:2}
+.hero-media .hs video{inset:0 0 0 auto;width:76.9231%;height:100%;opacity:1;transition:none}
 </style>
 </head>
 <body id="top">
@@ -546,9 +650,8 @@ footer a:hover{color:var(--gold-hi)}
     <a href="#top" class="logo" aria-label="KAI-TEQ home">KAI-TE<b>Q</b><small>OPERATIONAL INTELLIGENCE &amp; AUTOMATION</small></a>
     <button class="menu-btn" id="menuBtn" aria-label="Open menu" aria-expanded="false" aria-controls="navLinks"><span></span><span></span><span></span></button>
     <nav class="nav-links" id="navLinks" aria-label="Main">
-      <a href="#possibilities">Possibilities</a>
-      <a href="#services">Custom software</a>
       <a href="#products">Products</a>
+      <a href="#services">Custom software</a>
       <a href="#process">How we work</a>
       <a href="#why">Why us</a>
       <a href="#contact" class="btn btn-ink">Start a project</a>
@@ -562,10 +665,11 @@ footer a:hover{color:var(--gold-hi)}
     <div class="wrap">
       <div class="hero-card">
         <div class="hero-media" aria-hidden="true">
-          <!-- One continuous film: Listen > Design > Build > Celebrate, crossfaded and looping seamlessly -->
-          <video id="heroVideo" class="on" autoplay muted loop playsinline preload="auto" poster="assets/kaiteq-story.jpg">
-            <source src="assets/kaiteq-story.mp4" data-hd="assets/kaiteq-story-1080.mp4" type="video/mp4">
-          </video>
+          <!-- Four short scenes: Listen > Design > Build > Celebrate, each gliding softly over the last -->
+          <div class="hs on"><video muted playsinline preload="auto" autoplay poster="assets/kaiteq-story.jpg" data-sd="assets/kaiteq-scene-1.mp4" data-hd="assets/kaiteq-scene-1-1080.mp4"></video></div>
+          <div class="hs"><video muted playsinline preload="none" data-sd="assets/kaiteq-scene-2.mp4" data-hd="assets/kaiteq-scene-2-1080.mp4"></video></div>
+          <div class="hs"><video muted playsinline preload="none" data-sd="assets/kaiteq-scene-3.mp4" data-hd="assets/kaiteq-scene-3-1080.mp4"></video></div>
+          <div class="hs"><video muted playsinline preload="none" data-sd="assets/kaiteq-scene-4.mp4" data-hd="assets/kaiteq-scene-4-1080.mp4"></video></div>
         </div>
         <div class="hero-copy">
           <span class="eyebrow dark">Software studio</span>
@@ -587,187 +691,81 @@ footer a:hover{color:var(--gold-hi)}
     </div>
   </div>
 
-  <!-- ================= Possibilities, connected ================= -->
-  <section id="possibilities">
-    <div class="wrap poss">
-      <div class="poss-copy rv">
-        <div class="sec-head">
-          <span class="eyebrow">The possibilities, connected</span>
-          <h2>See what your business could do.</h2>
-          <p>Less repetition. Connected systems. More room to grow.</p>
-        </div>
-        <ol class="steps-nav" role="tablist" aria-label="How automation helps">
-          <li><button role="tab" aria-selected="true" data-s="0"><span class="si">01</span><span><b>Connect</b><small>Bring your moving parts together.</small></span><span class="bar"></span></button></li>
-          <li><button role="tab" aria-selected="false" data-s="1"><span class="si">02</span><span><b>Automate</b><small>Give routine work a clear flow.</small></span><span class="bar"></span></button></li>
-          <li><button role="tab" aria-selected="false" data-s="2"><span class="si">03</span><span><b>Results</b><small>Make progress easier to measure.</small></span><span class="bar"></span></button></li>
-          <li><button role="tab" aria-selected="false" data-s="3"><span class="si">04</span><span><b>Way forward</b><small>Simplify. Automate. Grow.</small></span><span class="bar"></span></button></li>
-        </ol>
-      </div>
-
-      <div class="stage glass rv" style="--d:.1s">
-        <div class="stage-cap" id="stageCap">01 / Connect <span>· your tools, one flow</span></div>
-
-        <!-- Scene 1: Connect -->
-        <div class="scene on" role="tabpanel" aria-label="Connect">
-          <div class="hub" id="hub">
-            <svg viewBox="0 0 520 380" preserveAspectRatio="none" aria-hidden="true" id="hubSvg"></svg>
-            <div class="core"><div><span class="logo">KAI-TE<b>Q</b></span><small>One connected flow</small></div></div>
-          </div>
-        </div>
-
-        <!-- Scene 2: Automate -->
-        <div class="scene" role="tabpanel" aria-label="Automate">
-          <div class="bot" id="bot">
-            <div class="bot-glow"></div>
-            <div class="orbit-ring" id="ring1"></div>
-            <div class="orbit-ring r2" id="ring2"></div>
-            <div class="shadow-e"></div>
-            <div class="robot" aria-hidden="true">
-              <svg viewBox="0 0 190 220">
-                <defs>
-                  <radialGradient id="rh" cx="35%" cy="30%" r="75%"><stop offset="0" stop-color="#3b5c9c"/><stop offset=".55" stop-color="#16295a"/><stop offset="1" stop-color="#0b1630"/></radialGradient>
-                  <linearGradient id="rv" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0a1a38"/><stop offset="1" stop-color="#030914"/></linearGradient>
-                  <radialGradient id="re"><stop offset="0" stop-color="#fff6e0"/><stop offset=".4" stop-color="#ffb43a"/><stop offset="1" stop-color="#f7a21b" stop-opacity="0"/></radialGradient>
-                  <linearGradient id="rb" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#20386b"/><stop offset="1" stop-color="#0b1630"/></linearGradient>
-                </defs>
-                <line x1="95" y1="30" x2="95" y2="8" stroke="#1c3463" stroke-width="4" stroke-linecap="round"/>
-                <circle class="antenna-ball" cx="95" cy="7" r="6" fill="#f7a21b"/>
-                <path d="M62 168 h66 l10 34 a8 8 0 0 1-8 10 H60 a8 8 0 0 1-8-10z" fill="url(#rb)"/>
-                <rect x="78" y="150" width="34" height="22" rx="6" fill="#13254b"/>
-                <circle cx="95" cy="98" r="70" fill="url(#rh)"/>
-                <path d="M48 62 a62 62 0 0 1 64-30" fill="none" stroke="rgba(255,255,255,.35)" stroke-width="4" stroke-linecap="round"/>
-                <circle cx="25" cy="100" r="13" fill="#f7a21b"/><circle cx="25" cy="100" r="6" fill="#0b1630"/>
-                <circle cx="165" cy="100" r="13" fill="#f7a21b"/><circle cx="165" cy="100" r="6" fill="#0b1630"/>
-                <rect x="42" y="74" width="106" height="52" rx="26" fill="url(#rv)" stroke="rgba(247,162,27,.55)" stroke-width="1.5"/>
-                <circle cx="74" cy="100" r="16" fill="url(#re)" opacity=".7"/><circle cx="116" cy="100" r="16" fill="url(#re)" opacity=".7"/>
-                <rect class="eye" x="64" y="92" width="20" height="16" rx="8" fill="#ffb43a"/>
-                <rect class="eye" x="106" y="92" width="20" height="16" rx="8" fill="#ffb43a"/>
-                <path d="M84 138 q11 6 22 0" fill="none" stroke="rgba(247,162,27,.7)" stroke-width="3" stroke-linecap="round"/>
-                <ellipse class="halo" cx="95" cy="98" rx="92" ry="20" fill="none" stroke="#f7a21b" stroke-width="2.5" stroke-linecap="round"/>
-                <rect x="80" y="182" width="30" height="8" rx="4" fill="#f7a21b" opacity=".85"/>
-              </svg>
-            </div>
-          </div>
-<div class="ops ops-mini" aria-hidden="true">
-          <div class="ops-head"><span class="live"><i></i> Automations live</span><span id="count">0 tasks today</span></div>
-          <ul id="feed"></ul>
-        </div>
-        </div>
-
-        <!-- Scene 3: Results (live) -->
-        <div class="scene" role="tabpanel" aria-label="Results">
-          <div class="kpis">
-            <div class="kpi glass"><small>Hours saved this month</small><strong><span id="k1">0.0</span> hrs</strong><em>▲ growing every week</em></div>
-            <div class="kpi glass"><small>Tasks automated this month</small><strong id="k2">0</strong><em>▲ no extra staff</em></div>
-            <div class="kpi glass"><small>Average first reply</small><strong><span id="k3">60</span> min</strong><em>▼ from 4 hours</em></div>
-            <div class="kpi glass"><small>Enquiries followed up</small><strong><span id="k4">0</span>%</strong><em>None missed</em></div>
-          </div>
-          <div class="chart glass">
-            <div class="chart-top"><span>Hours handed back each week</span><span class="livep"><i></i> Live demo · illustrative</span></div>
-            <div class="lc" id="lc">
-              <svg viewBox="0 0 600 140" preserveAspectRatio="none" aria-hidden="true">
-                <defs>
-                  <linearGradient id="ag" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f7a21b" stop-opacity=".35"/><stop offset="1" stop-color="#f7a21b" stop-opacity="0"/></linearGradient>
-                  <clipPath id="lcClip"><rect id="lcRect" x="0" y="0" width="0" height="140"/></clipPath>
-                </defs>
-                <path d="M0 35H600M0 70H600M0 105H600" stroke="rgba(15,27,50,.07)" stroke-width="1" vector-effect="non-scaling-stroke"/>
-                <g clip-path="url(#lcClip)">
-                  <path id="lcArea" fill="url(#ag)"/>
-                  <path id="lcLine" fill="none" stroke="#f7a21b" stroke-width="2.5" stroke-linecap="round" vector-effect="non-scaling-stroke"/>
-                </g>
-              </svg>
-              <span class="lc-dot" id="lcDot"></span>
-              <span class="lc-tip" id="lcTip">0 hrs</span>
-            </div>
-            <div class="chart-axis"><span>Week 1</span><span>Week 6</span><span>Week 12</span></div>
-          </div>
-        </div>
-
-        <!-- Scene 4: Way forward -->
-        <div class="scene" role="tabpanel" aria-label="Way forward">
-          <div class="fwd">
-            <div class="fcard glass"><span class="fi"><svg viewBox="0 0 24 24"><path d="m12 3 9 5-9 5-9-5z"/><path d="m3 13 9 5 9-5"/></svg></span><div><b>Simplify</b><em>See the whole picture.</em><p>We map the moving parts and turn scattered tools and tasks into a clear operating rhythm.</p></div></div>
-            <div class="fcard glass"><span class="fi"><svg viewBox="0 0 24 24"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg></span><div><b>Automate</b><em>Action at the right moment.</em><p>Reliable workflows respond, update and follow through without waiting for a manual prompt.</p></div></div>
-            <div class="fcard glass"><span class="fi"><svg viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></span><div><b>Grow</b><em>Make progress visible.</em><p>Useful insight turns everyday activity into clearer priorities and better business decisions.</p></div></div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
   <!-- ================= What we do ================= -->
-  <section id="what" style="padding-top:20px">
+  <section id="what" style="padding-bottom:84px">
     <div class="wrap">
       <span class="eyebrow rv">What we do</span>
       <p class="statement" id="statement">We help businesses remove the repetitive work that slows them down. Some need a <span class="g">system built around how they work.</span> Others need a <span class="g">ready-made product</span> they can switch on today. We do both, in plain English.</p>
 
-      <div class="counters">
-        <div class="counter glass rv"><strong><span data-to="100">0</span><sup>%</sup></strong><p>of the code we write for you is yours</p></div>
-        <div class="counter glass rv" style="--d:.08s"><strong><span data-to="0">0</span></strong><p>surprise bills, with scope and price fixed first</p></div>
-        <div class="counter glass rv" style="--d:.16s"><strong><span data-to="1">0</span><sup>day</sup></strong><p>to hear back after you get in touch</p></div>
-        <div class="counter glass rv" style="--d:.24s"><strong><span data-to="24">0</span><sup>/7</sup></strong><p>automations working while you don't</p></div>
-      </div>
-
-      <div class="two">
-        <div class="side">
-          <span class="tag2">Custom software</span>
-          <h3>Built around how you work.</h3>
-          <p>Portals, dashboards, internal tools, AI assistants and integrations, designed for your team and your customers.</p>
-          <a href="#services">See what we build
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></a>
-          <span class="sbar"></span>
-        </div>
-        <div class="side">
-          <span class="tag2">Our products</span>
-          <h3>Made in-house, ready to go.</h3>
-          <p>Software we design, build and run ourselves. First up is BoshUp!, the WhatsApp booking assistant for tradespeople and mobile businesses. Coming soon.</p>
-          <a href="#products">Meet BoshUp!
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></a>
-          <span class="sbar"></span>
-        </div>
-      </div>
     </div>
   </section>
 
-  <!-- ================= Custom software: stacking modules ================= -->
-  <section id="services" style="padding-top:0">
-    <div class="wrap">
-      <div class="dark-panel">
-        <div class="mods">
-          <div class="mods-intro">
-            <div class="sec-head">
-              <span class="eyebrow dark">Custom software</span>
-              <h2>If it's eating your week, we can probably build it away.</h2>
-              <p>You don't need to know the technical answer. Bring us the problem and we'll shape the right solution, then agree scope and price before any building starts.</p>
-            </div>
-            <a href="#contact" class="btn btn-gold">Tell us the problem
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></a>
+  <!-- ================= Automation ================= -->
+  <section id="automation" style="padding-top:0">
+    <div class="wrap au">
+      <div class="rv">
+        <div class="sec-head">
+          <span class="eyebrow">Automation</span>
+          <h2>A message comes in. The work gets done.</h2>
+        </div>
+        <ol class="au-steps" id="auSteps">
+          <li><button type="button"><b>Automate</b><em>The routine steps happen by themselves, your way.</em><span><i></i></span></button></li>
+          <li><button type="button"><b>Results</b><em>Time back, faster replies and nothing missed.</em><span><i></i></span></button></li>
+          <li><button type="button"><b>Growth</b><em>More hours handed back as the weeks go on.</em><span><i></i></span></button></li>
+        </ol>
+      </div>
+      <div class="au-stage glass rv" id="auStage" style="--d:.1s" role="img" aria-label="An assistant working through routine tasks: answering enquiries, booking jobs, drafting quotes, taking payments and building reports. Below, a panel moves between example jobs, example results and a chart of hours handed back each week.">
+        <div class="au-sky" id="auSky" aria-hidden="true">
+          <div class="au-glow"></div>
+          <svg class="au-rings"><ellipse/><ellipse/></svg>
+          <svg class="au-trail"></svg><svg class="au-trail front"></svg>
+          <div class="au-shadow"></div>
+          <div class="au-bot"><svg viewBox="0 0 190 220" aria-hidden="true">
+                <defs>
+                  <radialGradient id="au-h" cx="35%" cy="30%" r="75%"><stop offset="0" stop-color="#3b5c9c"/><stop offset=".55" stop-color="#16295a"/><stop offset="1" stop-color="#0b1630"/></radialGradient>
+                  <linearGradient id="au-v" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0a1a38"/><stop offset="1" stop-color="#030914"/></linearGradient>
+                  <radialGradient id="au-e"><stop offset="0" stop-color="#fff6e0"/><stop offset=".4" stop-color="#ffb43a"/><stop offset="1" stop-color="#f7a21b" stop-opacity="0"/></radialGradient>
+                  <linearGradient id="au-b" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#20386b"/><stop offset="1" stop-color="#0b1630"/></linearGradient>
+                </defs>
+                <line x1="95" y1="30" x2="95" y2="8" stroke="#1c3463" stroke-width="4" stroke-linecap="round"/>
+                <circle class="au-ant" cx="95" cy="7" r="6" fill="#f7a21b"/>
+                <path d="M62 168 h66 l10 34 a8 8 0 0 1-8 10 H60 a8 8 0 0 1-8-10z" fill="url(#au-b)"/>
+                <rect x="78" y="150" width="34" height="22" rx="6" fill="#13254b"/>
+                <circle cx="95" cy="98" r="70" fill="url(#au-h)"/>
+                <path d="M48 62 a62 62 0 0 1 64-30" fill="none" stroke="rgba(255,255,255,.35)" stroke-width="4" stroke-linecap="round"/>
+                <circle cx="25" cy="100" r="13" fill="#f7a21b"/><circle cx="25" cy="100" r="6" fill="#0b1630"/>
+                <circle cx="165" cy="100" r="13" fill="#f7a21b"/><circle cx="165" cy="100" r="6" fill="#0b1630"/>
+                <rect x="42" y="74" width="106" height="52" rx="26" fill="url(#au-v)" stroke="rgba(247,162,27,.55)" stroke-width="1.5"/>
+                <circle cx="74" cy="100" r="16" fill="url(#au-e)" opacity=".7"/><circle cx="116" cy="100" r="16" fill="url(#au-e)" opacity=".7"/>
+                <rect class="au-eye" x="64" y="92" width="20" height="16" rx="8" fill="#ffb43a"/>
+                <rect class="au-eye" x="106" y="92" width="20" height="16" rx="8" fill="#ffb43a"/>
+                <path d="M84 138 q11 6 22 0" fill="none" stroke="rgba(247,162,27,.7)" stroke-width="3" stroke-linecap="round"/>
+                <rect x="80" y="182" width="30" height="8" rx="4" fill="#f7a21b" opacity=".85"/>
+              </svg></div>
+          <div class="ob a"><svg viewBox="0 0 24 24"><path d="M21 12a8.5 8.5 0 0 1-12.6 7.4L3 21l1.6-5.200A8.500 8.500 0 1 1 21 12Z"/></svg><em><svg viewBox="0 0 24 24"><path d="m6 12.500 4 4 8-9"/></svg></em></div>
+          <div class="ob n"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg><em><svg viewBox="0 0 24 24"><path d="m6 12.500 4 4 8-9"/></svg></em></div>
+          <div class="ob w"><svg viewBox="0 0 24 24"><path d="M6 3h9l4 4v14H6z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></svg><em><svg viewBox="0 0 24 24"><path d="m6 12.500 4 4 8-9"/></svg></em></div>
+          <div class="ob a"><svg viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20M6 15h4"/></svg><em><svg viewBox="0 0 24 24"><path d="m6 12.500 4 4 8-9"/></svg></em></div>
+          <div class="ob n"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg><em><svg viewBox="0 0 24 24"><path d="m6 12.500 4 4 8-9"/></svg></em></div>
+          <div class="ob w"><svg viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg><em><svg viewBox="0 0 24 24"><path d="m6 12.500 4 4 8-9"/></svg></em></div>
+          <div class="ob a"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3"/><path d="M3 20c0-3.300 2.700-6 6-6s6 2.700 6 6M17 11l2 2 4-4"/></svg><em><svg viewBox="0 0 24 24"><path d="m6 12.500 4 4 8-9"/></svg></em></div>
+          <div class="ob n"><svg viewBox="0 0 24 24"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 1.700 3.600 3 8 3s8-1.300 8-3V5M4 12c0 1.700 3.600 3 8 3s8-1.300 8-3"/></svg><em><svg viewBox="0 0 24 24"><path d="m6 12.500 4 4 8-9"/></svg></em></div>
+        </div>
+        <p class="au-tools">Built around the tools you already use</p>
+        <div class="au-feed" aria-hidden="true">
+          <div class="au-head"><i></i><div class="au-titles"><b>Automations at work</b><b>What it adds up to</b><b>Hours handed back each week</b></div><small>Example</small></div>
+          <div class="au-panes">
+          <div class="au-pane au-rows" id="auRows"></div>
+          <div class="au-pane au-kpis">
+            <div><strong><span>0.0</span> hrs</strong><small>saved this month</small></div>
+            <div><strong><span>0</span></strong><small>tasks automated</small></div>
+            <div><strong><span>60</span> min</strong><small>average first reply</small></div>
+            <div><strong><span>0</span>%</strong><small>enquiries followed up</small></div>
           </div>
-          <div class="stack">
-            <article class="mod" style="--i:0">
-              <div><div class="ico"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M3 9h18M8 21h8"/></svg></div><h3>Web apps &amp; portals</h3><div class="sub">For your customers and teams</div></div>
-              <div><p>Customer portals, booking systems and members' areas that people actually enjoy using.</p><ul><li>Secure logins and roles</li><li>Payments and e-signing built in</li><li>Works on any device</li></ul></div>
-            </article>
-            <article class="mod" style="--i:1">
-              <div><div class="ico"><svg viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></div><h3>Dashboards &amp; internal tools</h3><div class="sub">One clear view</div></div>
-              <div><p>Jobs, money and people in one place. Replace the spreadsheets and the sticky notes.</p><ul><li>Live figures from your systems</li><li>Weekly reports, built for you</li><li>Alerts when something needs you</li></ul></div>
-            </article>
-            <article class="mod" style="--i:2">
-              <div><div class="ico"><svg viewBox="0 0 24 24"><path d="M12 3l1.8 4.6L18.5 9l-4.7 1.4L12 15l-1.8-4.6L5.5 9l4.7-1.4Z"/><path d="M19 15l.8 2 2 .8-2 .8-.8 2-.8-2-2-.8 2-.8Z"/></svg></div><h3>AI assistants &amp; automation</h3><div class="sub">Answer, draft, sort, chase</div></div>
-              <div><p>Assistants trained on how your business works, with a person approving what matters.</p><ul><li>Inbox and enquiry handling</li><li>Quotes, proposals and follow-ups</li><li>Hands over to a human when needed</li></ul></div>
-            </article>
-            <article class="mod" style="--i:3">
-              <div><div class="ico"><svg viewBox="0 0 24 24"><path d="M9 7H6a4 4 0 0 0 0 8h3M15 7h3a4 4 0 0 1 0 8h-3M8 11h8"/></svg></div><h3>Integrations</h3><div class="sub">Your tools, talking to each other</div></div>
-              <div><p>Connect the systems you already pay for so data moves on its own.</p><ul><li>WhatsApp, Google Workspace, Microsoft 365</li><li>Stripe, Xero, QuickBooks, CRMs</li><li>No more copying between tabs</li></ul></div>
-            </article>
-            <article class="mod" style="--i:4">
-              <div><div class="ico"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 3 2.5 15 0 18M12 3c-2.5 3-2.5 15 0 18"/></svg></div><h3>Websites that work</h3><div class="sub">More than a brochure</div></div>
-              <div><p>Fast, clean sites with forms, bookings and payments wired straight into your systems.</p><ul><li>Enquiries land where you work</li><li>Built for search and speed</li><li>Hosting and care included</li></ul></div>
-            </article>
-            <article class="mod cta" style="--i:5">
-              <div><div class="ico"><svg viewBox="0 0 24 24"><path d="M4 5h16v11H8l-4 4z"/><path d="M8 10h8"/></svg></div><h3>Not sure where to start?</h3></div>
-              <div><p>Tell us what's taking too long. We'll come back with a plain-English plan and a fixed quote.</p><a href="#contact" class="btn btn-ink" style="margin-top:16px">Talk to us</a></div>
-            </article>
+          <div class="au-pane au-graph">
+            <div class="au-plot"><svg viewBox="0 0 600 140" preserveAspectRatio="none"><defs><linearGradient id="rsG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f7a21b" stop-opacity=".38"/><stop offset="1" stop-color="#f7a21b" stop-opacity="0"/></linearGradient><clipPath id="rsC"><rect id="rsR" width="0" height="140"/></clipPath></defs><path d="M0 35H600M0 70H600M0 105H600" stroke="rgba(255,255,255,.09)" vector-effect="non-scaling-stroke"/><g clip-path="url(#rsC)"><path id="rsArea" fill="url(#rsG)"/><path id="rsLine" fill="none" stroke="#f7a21b" stroke-width="3" vector-effect="non-scaling-stroke"/></g></svg><i id="rsDot"></i><u id="rsTip"></u></div>
+            <div class="au-axis"><span>Week 1</span><span>Week 6</span><span>Week 12</span></div>
+          </div>
           </div>
         </div>
       </div>
@@ -775,7 +773,7 @@ footer a:hover{color:var(--gold-hi)}
   </section>
 
   <!-- ================= Products ================= -->
-  <section id="products">
+  <section id="products" style="padding-top:0">
     <div class="wrap">
       <div class="sec-head rv">
         <span class="eyebrow">Our products</span>
@@ -824,9 +822,46 @@ footer a:hover{color:var(--gold-hi)}
         </div>
       </div>
 
-      <div class="lab glass rv">
-        <p><b>More in the workshop.</b> We're building tools for quoting, payments and business insight. Want early access to what's next?</p>
-        <a href="#contact" class="btn btn-ink">Get in touch</a>
+    </div>
+  </section>
+
+  <!-- ================= Custom software: stacking modules ================= -->
+  <section id="services" style="padding-top:0">
+    <div class="wrap">
+      <div class="dark-panel">
+        <div class="mods">
+          <div class="mods-intro">
+            <div class="sec-head">
+              <span class="eyebrow dark">Custom software</span>
+              <h2>If it's eating your week, we can probably build it away.</h2>
+              <p>You don't need to know the technical answer. Bring us the problem and we'll shape the right solution, then agree scope and price before any building starts.</p>
+            </div>
+            <a href="#contact" class="btn btn-gold">Tell us the problem
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></a>
+          </div>
+          <div class="stack">
+            <article class="mod" style="--i:0">
+              <div><div class="ico"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M3 9h18M8 21h8"/></svg></div><h3>Web apps &amp; portals</h3><div class="sub">For your customers and teams</div></div>
+              <div><p>Customer portals, booking systems and members' areas that people actually enjoy using.</p></div>
+            </article>
+            <article class="mod" style="--i:1">
+              <div><div class="ico"><svg viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></div><h3>Dashboards &amp; internal tools</h3><div class="sub">One clear view</div></div>
+              <div><p>Jobs, money and people in one place. Replace the spreadsheets and the sticky notes.</p></div>
+            </article>
+            <article class="mod" style="--i:2">
+              <div><div class="ico"><svg viewBox="0 0 24 24"><path d="M12 3l1.8 4.6L18.5 9l-4.7 1.4L12 15l-1.8-4.6L5.5 9l4.7-1.4Z"/><path d="M19 15l.8 2 2 .8-2 .8-.8 2-.8-2-2-.8 2-.8Z"/></svg></div><h3>AI assistants &amp; automation</h3><div class="sub">Answer, draft, sort, chase</div></div>
+              <div><p>Assistants trained on how your business works, with a person approving what matters.</p></div>
+            </article>
+            <article class="mod" style="--i:3">
+              <div><div class="ico"><svg viewBox="0 0 24 24"><path d="M9 7H6a4 4 0 0 0 0 8h3M15 7h3a4 4 0 0 1 0 8h-3M8 11h8"/></svg></div><h3>Integrations</h3><div class="sub">Your tools, talking to each other</div></div>
+              <div><p>Connect the systems you already pay for so data moves on its own.</p></div>
+            </article>
+            <article class="mod" style="--i:4">
+              <div><div class="ico"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 3 2.5 15 0 18M12 3c-2.5 3-2.5 15 0 18"/></svg></div><h3>Websites that work</h3><div class="sub">More than a brochure</div></div>
+              <div><p>Fast, clean sites with forms, bookings and payments wired straight into your systems.</p></div>
+            </article>
+          </div>
+        </div>
       </div>
     </div>
   </section>
@@ -847,27 +882,12 @@ footer a:hover{color:var(--gold-hi)}
           <div class="step glass-d rv" style="--d:.2s"><span class="num">03</span><h3>Build in the open</h3><p>Regular demos so you see progress and can steer as we go.</p></div>
           <div class="step glass-d rv" style="--d:.3s"><span class="num">04</span><h3>Launch &amp; look after</h3><p>We put it live, train your team and stay on hand to support and improve it.</p></div>
         </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ================= Why ================= -->
-  <section id="why" style="padding-top:0">
-    <div class="wrap">
-      <div class="bento">
-        <div class="tile feature rv">
-          <span class="eyebrow dark">Why KAI-TEQ</span>
-          <h2>Technology that works for people.</h2>
-          <p>We're a small, hands-on team. You talk to the people building your software, and we treat your business like it's our own.</p>
-          <a href="#contact" class="btn btn-gold">Talk to the team
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></a>
-        </div>
-        <div class="tile glass pop"><span class="ti"><svg viewBox="0 0 24 24"><path d="M4 5h16v11H8l-4 4z"/><path d="M8 10h8"/></svg></span><h3>Plain English, always</h3><p>We explain what we're doing and why, without the buzzwords.</p></div>
-        <div class="tile glass pop"><span class="ti"><svg viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/></svg></span><h3>Fixed scope first</h3><p>We agree what's being built and what it costs before we start.</p></div>
-        <div class="tile glass pop"><span class="ti"><svg viewBox="0 0 24 24"><path d="M12 3l1.8 4.6L18.5 9l-4.7 1.4L12 15l-1.8-4.6L5.5 9l4.7-1.4Z"/></svg></span><h3>Practical AI</h3><p>AI where it saves real time, with a person in charge of what matters.</p></div>
-        <div class="tile glass pop"><span class="ti"><svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></span><h3>You own it</h3><p>Your code and your data, documented and handed over properly.</p></div>
-        <div class="tile glass pop"><span class="ti"><svg viewBox="0 0 24 24"><path d="M12 3l8 4v5c0 5-3.5 8-8 9-4.5-1-8-4-8-9V7z"/><path d="m9 12 2 2 4-4"/></svg></span><h3>Built to last</h3><p>Modern, secure, well-tested software, supported long after launch.</p></div>
-        <div class="tile glass pop"><span class="ti"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6M16 4a3 3 0 0 1 0 6M21 20c0-2.6-1.7-4.8-4-5.6"/></svg></span><h3>One team, start to finish</h3><p>The people who scope it are the people who build it.</p></div>
+        <ul class="why" id="why" aria-label="Why KAI-TEQ">
+          <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l1.8 4.600L18.500 9l-4.700 1.400L12 15l-1.800-4.600L5.500 9l4.700-1.400Z"/></svg><div><b>Practical AI</b><p>A person stays in charge of what matters.</p></div></li>
+          <li><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg><div><b>You own it</b><p>Your code and data, handed over properly.</p></div></li>
+          <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 4v5c0 5-3.500 8-8 9-4.500-1-8-4-8-9V7z"/><path d="m9 12 2 2 4-4"/></svg><div><b>Built to last</b><p>Secure, tested and supported after launch.</p></div></li>
+          <li><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3"/><path d="M3 20c0-3.300 2.700-6 6-6s6 2.700 6 6M16 4a3 3 0 0 1 0 6M21 20c0-2.600-1.700-4.800-4-5.600"/></svg><div><b>One team</b><p>The people who scope it also build it.</p></div></li>
+        </ul>
       </div>
     </div>
   </section>
@@ -958,9 +978,8 @@ footer a:hover{color:var(--gold-hi)}
       <div>
         <h4>Explore</h4>
         <ul>
-          <li><a href="#possibilities">Possibilities</a></li>
-          <li><a href="#services">Custom software</a></li>
           <li><a href="#products">Products</a></li>
+          <li><a href="#services">Custom software</a></li>
           <li><a href="#process">How we work</a></li>
         </ul>
       </div>
@@ -1017,7 +1036,19 @@ footer a:hover{color:var(--gold-hi)}
   const words = [...stmt.querySelectorAll('.w')];
   const procPanel = $('#procPanel'), procLine = $('#procLine'), steps = $$('.step');
 
+  const mods = $$('.mod');
+  // service cards: each one settles back slightly as the next slides over it
+  function stackCards() {
+    if (reduce) return;
+    const box = mods.map(m => m.offsetTop), h = mods.map(m => m.offsetHeight);
+    let back = 0;
+    for (let i = mods.length - 1; i >= 0; i--) {
+      mods[i].style.transform = back > .001 ? 'scale(' + (1 - back * .014).toFixed(4) + ')' : '';
+      if (i) { const k = Math.max(0, Math.min(1, (box[i - 1] + h[i - 1] - box[i]) / (h[i - 1] - 16))); back = back + k * k * (3 - 2 * k); }
+    }
+  }
   function onScroll() {
+    stackCards();
     const y = window.scrollY, vh = window.innerHeight;
     if (!links.classList.contains('open')) {
       const heroEnd = heroCard.offsetTop + heroCard.offsetHeight - nav.offsetHeight;
@@ -1064,196 +1095,102 @@ footer a:hover{color:var(--gold-hi)}
     $$('.rv').forEach(el => revealObs.observe(el));
   } else $$('.rv').forEach(el => el.classList.add('in'));
 
-  // ---------- Hero: live operations feed ----------
-  const feed = $('#feed'), countEl = $('#count');
-  const ops = [
-    ['Support', 'Ticket triaged, draft reply ready for review'],
-    ['Finance', '142 bank transactions reconciled in Xero'],
-    ['Ops', 'Stock below reorder level, purchase order raised'],
-    ['Sales', 'Website lead scored 86 and routed to Sarah'],
-    ['Reports', 'Monday board pack built from 4 systems'],
-    ['People', 'New starter accounts set up in Google Workspace'],
-    ['Support', 'After-hours enquiry answered in 40 seconds'],
-    ['Finance', '3 overdue invoices chased politely'],
-    ['Data', 'CRM and accounts synced, 0 conflicts'],
-    ['Sales', 'Proposal sent for e-signature to Fern & Co'],
-    ['Compliance', 'Contract renewal flagged 30 days ahead'],
-    ['Ops', 'Engineer rota published to 12 phones']
-  ];
-  let oi = 0, count = 1240;
-  function pushOp() {
-    const c = oi % 3, [tag, txt] = ops[oi++ % ops.length], d = new Date();
-    const li = document.createElement('li');
-    li.innerHTML = '<span class="tag t' + c + '"></span><span class="txt"></span><time>' + pad(d.getHours()) + ':' + pad(d.getMinutes()) + '</time>';
-    li.children[0].textContent = tag; li.children[1].textContent = txt;
-    feed.appendChild(li);
-    while (feed.children.length > 2) feed.removeChild(feed.firstChild);
-    count += 1 + Math.floor(Math.random() * 3); countEl.textContent = count.toLocaleString('en-GB') + ' tasks today';
-  }
-  pushOp(); pushOp(); pushOp();
-  if (!reduce) setInterval(() => { if (!document.hidden) pushOp(); }, 2400);
-
-  // ---------- Possibilities stage ----------
-  // Build hub (scene 1)
-  const tools = [
-    ['WhatsApp', '<path d="M21 12a8.5 8.5 0 0 1-12.6 7.4L3 21l1.6-5.2A8.5 8.5 0 1 1 21 12Z"/>'],
-    ['Email', '<rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/>'],
-    ['Calendar', '<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/>'],
-    ['CRM', '<circle cx="9" cy="8" r="3"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6M16 4a3 3 0 0 1 0 6M21 20c0-2.6-1.7-4.8-4-5.6"/>'],
-    ['Xero', '<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>'],
-    ['Stripe', '<rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20M6 15h4"/>'],
-    ['Sheets', '<rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M3 15h18M9 3v18"/>'],
-    ['Web forms', '<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 9h10M7 13h6"/>']
-  ];
-  const hub = $('#hub'), hubSvg = $('#hubSvg'), RX = window.innerWidth < 600 ? 168 : 205;
-  let svg = '';
-  tools.forEach((t, i) => {
-    const a = (-90 + i * 45) * Math.PI / 180, x = 260 + RX * Math.cos(a), y = 190 + 150 * Math.sin(a);
-    svg += '<path id="hl' + i + '" class="ln" d="M' + x.toFixed(1) + ' ' + y.toFixed(1) + ' L260 190"/><path class="ld" d="M' + x.toFixed(1) + ' ' + y.toFixed(1) + ' L260 190"/>';
-    svg += '<circle r="4" fill="#f7a21b"><animateMotion dur="' + (2.2 + (i % 3) * .5) + 's" begin="-' + (i * .35) + 's" repeatCount="indefinite"><mpath href="#hl' + i + '"/></animateMotion></circle>';
-    const chip = document.createElement('div');
-    chip.className = 'chip glass'; chip.style.left = (x / 520 * 100) + '%'; chip.style.top = (y / 380 * 100) + '%';
-    chip.innerHTML = '<i><svg viewBox="0 0 24 24">' + t[1] + '</svg></i>' + t[0];
-    hub.appendChild(chip);
-  });
-  hubSvg.innerHTML = svg;
-  const chips = [...hub.querySelectorAll('.chip')];
-  let pingT = setInterval(() => { if (document.hidden) return; chips.forEach(c => c.classList.remove('ping')); chips[Math.floor(Math.random() * chips.length)].classList.add('ping'); }, 900);
-
-  const tabs = $$('.steps-nav button'), scenes = $$('.scene'), cap = $('#stageCap');
-  const caps = ['01 / Connect <span>· your tools, one flow</span>', '02 / Automate <span>· routine work on autopilot</span>', '03 / Results <span>· progress you can measure</span>', '04 / Way forward <span>· simplify, automate, grow</span>'];
-  let cur = 0, auto = null, resume = null;
-  // live results: a smooth line that grows across the chart, figures count in step
-  const lc = $('#lc'), lcLine = $('#lcLine'), lcArea = $('#lcArea'), lcRect = $('#lcRect'), lcDot = $('#lcDot'), lcTip = $('#lcTip');
-  const k1 = $('#k1'), k2 = $('#k2'), k3 = $('#k3'), k4 = $('#k4');
-  const DATA = [2.5, 3.5, 4.5, 5, 6.5, 7.5, 8.5, 9.5, 10.5, 11.5, 13, 14.5];
-  const PX = DATA.map((v, k) => [k / (DATA.length - 1) * 600, 132 - v / 16 * 120]);
-  let dLine = 'M' + PX[0][0] + ' ' + PX[0][1];
-  for (let k = 0; k < PX.length - 1; k++) {
-    const p0 = PX[k - 1] || PX[k], p1 = PX[k], p2 = PX[k + 1], p3 = PX[k + 2] || p2;
-    dLine += ' C' + (p1[0] + (p2[0] - p0[0]) / 6).toFixed(1) + ' ' + (p1[1] + (p2[1] - p0[1]) / 6).toFixed(1) + ' ' + (p2[0] - (p3[0] - p1[0]) / 6).toFixed(1) + ' ' + (p2[1] - (p3[1] - p1[1]) / 6).toFixed(1) + ' ' + p2[0] + ' ' + p2[1];
-  }
-  lcLine.setAttribute('d', dLine); lcArea.setAttribute('d', dLine + ' L600 140 L0 140 Z');
-  const LUT = []; { const L = lcLine.getTotalLength(); for (let n = 0; n <= 300; n++) { const pt = lcLine.getPointAtLength(L * n / 300); LUT.push([pt.x, pt.y]); } }
-  const yAt = x => { let k = 0; while (k < LUT.length - 1 && LUT[k + 1][0] < x) k++; const a = LUT[k], b = LUT[Math.min(k + 1, LUT.length - 1)]; const t = b[0] === a[0] ? 0 : (x - a[0]) / (b[0] - a[0]); return a[1] + (b[1] - a[1]) * t; };
-  const ease = t => t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
-  let liveRaf = null;
-  function paint(p) {
-    const x = p * 600, y = yAt(Math.max(.5, x));
-    lcRect.setAttribute('width', x.toFixed(1));
-    const lx = x / 600 * 100, ly = y / 140 * 100;
-    lcDot.style.left = lx + '%'; lcDot.style.top = ly + '%';
-    lcTip.style.left = lx + '%'; lcTip.style.top = ly + '%';
-    lcTip.style.transform = 'translate(' + (lx > 86 ? '-100%' : lx < 10 ? '0%' : '-50%') + ',' + (ly < 35 ? '60%' : '-160%') + ')';
-    const wk = p * (DATA.length - 1), i0 = Math.floor(wk), cur = DATA[i0] + ((DATA[Math.min(i0 + 1, DATA.length - 1)] - DATA[i0]) * (wk - i0));
-    lcTip.textContent = 'Week ' + (i0 + 1) + ' · ' + cur.toFixed(1) + ' hrs';
-    k1.textContent = (42.5 * p).toFixed(1);
-    k2.textContent = Math.round(1180 * p).toLocaleString('en-GB');
-    k3.textContent = Math.max(2, Math.round(60 - 58 * p));
-    k4.textContent = Math.round(100 * p);
-  }
-  function stopLive() { cancelAnimationFrame(liveRaf); lc.classList.remove('run', 'done'); }
-  function startLive() {
-    stopLive();
-    if (reduce) { paint(1); lc.classList.add('done'); return; }
-    paint(0); lc.classList.add('run');
-    const t0 = performance.now(), dur = 4500;
-    (function step(now) { const k = Math.min(1, (now - t0) / dur); paint(ease(k)); if (k < 1) liveRaf = requestAnimationFrame(step); else lc.classList.add('done'); })(t0);
-  }
-  paint(0);
-  const DUR = 4000;
-  function show(i) {
-    cur = i;
-    tabs.forEach((t, k) => { t.setAttribute('aria-selected', k === i); t.style.setProperty('--dur', (k >= 2 ? DUR + 1500 : DUR) + 'ms'); const b = t.querySelector('.bar'); b.style.animation = 'none'; b.offsetWidth; b.style.animation = ''; });
-    scenes.forEach((s, k) => s.classList.toggle('on', k === i));
-    cap.innerHTML = caps[i];
-    
-    stopLive();
-    if (i === 2) startLive();
-  }
-  function startAuto() { clearTimeout(auto); if (reduce) return; auto = setTimeout(() => { show((cur + 1) % 4); startAuto(); }, cur >= 2 ? DUR + 1500 : DUR); }
-  tabs.forEach((t, i) => t.addEventListener('click', () => { show(i); clearTimeout(auto); clearTimeout(resume); resume = setTimeout(startAuto, 15000); }));
-  show(0); startAuto();
-  if (reduce) tabs.forEach(t => t.querySelector('.bar').style.width = '0');
-
-  // ---------- Robot orbit ----------
-  const bot = $('#bot'), ring1 = $('#ring1'), ring2 = $('#ring2');
-  const orbIcons = [
-    ['o-n', '<rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/>'],
-    ['o-a', '<path d="M6 3h9l4 4v14H6z"/><path d="M14 3v5h5M9 13h6M9 17h4"/>'],
-    ['o-w', '<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/>'],
-    ['o-n', '<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>'],
-    ['o-a', '<circle cx="9" cy="8" r="3"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6M17 11l2 2 4-4"/>'],
-    ['o-w', '<rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20M6 15h4"/>'],
-    ['o-n', '<ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/>'],
-    ['o-a', '<path d="M21 12a8.5 8.5 0 0 1-12.6 7.4L3 21l1.6-5.2A8.5 8.5 0 1 1 21 12Z"/>']
-  ];
-  const orbs = orbIcons.map(([c, d]) => { const o = document.createElement('div'); o.className = 'orb ' + c; o.innerHTML = '<svg viewBox="0 0 24 24">' + d + '</svg><span class="done">✓</span>'; bot.appendChild(o); return o; });
-  let orbA = 0, orbLast = 0;
-  function orbit(ts) {
-    const dt = Math.min(50, ts - (orbLast || ts)); orbLast = ts;
-    if (scenes[1].classList.contains('on') && !document.hidden) {
-      orbA += dt * 0.00035;
-      const W = bot.clientWidth, H = bot.clientHeight, cx = W / 2, cy = H * .44, rx = Math.min(W * .44, 250), ry = Math.min(H * .2, 70);
-      ring1.style.width = rx * 2 + 'px'; ring1.style.height = ry * 2 + 'px';
-      ring2.style.width = rx * 1.45 + 'px'; ring2.style.height = ry * 1.2 + 'px';
-      orbs.forEach((o, k) => {
-        const a = orbA + k * (Math.PI * 2 / orbs.length), x = cx + rx * Math.cos(a), y = cy - 40 + ry * Math.sin(a);
-        const depth = (Math.sin(a) + 1) / 2, sc = .62 + depth * .48;
-        o.style.transform = 'translate(' + x.toFixed(1) + 'px,' + y.toFixed(1) + 'px) scale(' + sc.toFixed(3) + ')';
-        o.style.zIndex = depth > .5 ? 8 : 2;
-        o.style.opacity = (.55 + depth * .45).toFixed(2);
-        o.classList.toggle('hit', depth > .93);
-      });
+  // ---------- Automation: one clock drives the orbit, the ticks and the task list, so nothing jumps ----------
+  {
+    const TASKS = [
+      ['Support', 'After-hours enquiry answered'], ['Diary', 'Boiler service booked for Thursday'],
+      ['Sales', 'Quote drafted, ready to approve'], ['Finance', 'Deposit in, receipt sent'],
+      ['Finance', 'Overdue invoice chased politely'], ['Reports', 'Monday report built from 4 systems'],
+      ['People', "New starter's accounts set up"], ['Data', 'CRM and accounts synced']
+    ];
+    const stage = $('#auStage'), sky = $('#auSky'), rowsEl = $('#auRows'), bot = sky.querySelector('.au-bot'), glow = sky.querySelector('.au-glow'), shade = sky.querySelector('.au-shadow');
+    const orbs = [...sky.querySelectorAll('.ob')], ticks = orbs.map(o => o.querySelector('em')), rings = [...sky.querySelectorAll('ellipse')].slice(0, 2), eyes = [...sky.querySelectorAll('.au-eye')], ant = sky.querySelector('.au-ant');
+    const bars = $$('#auSteps span i'), items = $$('#auSteps li');
+    const BEAT = 2800, N = orbs.length, TAU = Math.PI * 2, SHOW = 3;   // one task per beat
+    const cl = v => Math.max(0, Math.min(1, v)), sm = v => { v = cl(v); return v * v * v * (v * (v * 6 - 15) + 10); }, mod = (a, b) => ((a % b) + b) % b;
+    const rows = Array.from({ length: SHOW + 1 }, () => { const d = document.createElement('div'); d.className = 'au-row'; d.innerHTML = '<b></b><span></span><time></time>'; rowsEl.appendChild(d); return d; });
+    // a ribbon of light circles the head: behind it on the way round, in front of it on the way back
+    const TRAIL = 30, trail = [...sky.querySelectorAll('.au-trail')].map(sv => Array.from({ length: TRAIL }, (_, i) => { const l = document.createElementNS('http://www.w3.org/2000/svg', 'line'); l.setAttribute('stroke-width', (1 + 3 * (1 - i / TRAIL)).toFixed(2)); sv.appendChild(l); return l; }));
+    let W = 0, H = 0, RX = 0, RY = 0, CY = 0, small = false, RH = 40;
+    function layout() {
+      W = sky.clientWidth; H = sky.clientHeight; small = W < 480;
+      RX = Math.min(W / 2 - (small ? 30 : 58), 270); RY = small ? 62 : 80; CY = H / 2 + (small ? 14 : 16); RH = rows[0].offsetHeight || 40;
+      rings.forEach((r, i) => { r.setAttribute('cx', W / 2); r.setAttribute('cy', CY); r.setAttribute('rx', RX * (i ? .72 : 1)); r.setAttribute('ry', RY * (i ? .72 : 1)); });
     }
-    requestAnimationFrame(orbit);
-  }
-  if (!reduce) requestAnimationFrame(orbit); else { orbA = .3; scenes[1].classList.add('on'); orbit(0); scenes[1].classList.remove('on'); }
-
-  // ---------- What we do: alternating feature cards ----------
-  const sides = $$('.side'), twoWrap = $('.two');
-  let sIdx = 0, sTimer = null, sStopped = false, sHover = false;
-  function setSide(i) { sIdx = i; sides.forEach((c, k) => { c.classList.toggle('on', k === i); const b = c.querySelector('.sbar'); if (b) { b.style.animation = 'none'; b.offsetWidth; b.style.animation = ''; } }); }
-  function sideLoop() { clearInterval(sTimer); if (reduce || sStopped) return; sTimer = setInterval(() => { if (!sHover) setSide((sIdx + 1) % sides.length); }, 4500); }
-  twoWrap.addEventListener('mouseenter', () => { sHover = true; twoWrap.classList.add('paused'); });
-  twoWrap.addEventListener('mouseleave', () => { sHover = false; if (!sStopped) { twoWrap.classList.remove('paused'); setSide(sIdx); } });
-  sides.forEach((c, k) => c.addEventListener('click', e => { if (e.target.closest('a')) return; sStopped = true; clearInterval(sTimer); twoWrap.classList.add('paused'); setSide(k); }));
-  setSide(0); sideLoop();
-
-  // ---------- Why: tiles land one by one, each with one glow pass ----------
-  const popTiles = $$('.tile.pop');
-  function glowPass(t) {
-    t.classList.add('flash');
-    const t0 = performance.now(), dur = 1100;
-    (function mv(now) {
-      const k = Math.min(1, (now - t0) / dur);
-      t.style.setProperty('--mx', (10 + k * 80) + '%'); t.style.setProperty('--my', (30 + Math.sin(k * Math.PI) * 30) + '%');
-      if (k < 1) requestAnimationFrame(mv); else setTimeout(() => t.classList.remove('flash'), 150);
-    })(t0);
-  }
-  let popTimers = [];
-  if (reduce || !('IntersectionObserver' in window)) popTiles.forEach(t => t.classList.add('in'));
-  else {
-    const bentoObs = new IntersectionObserver(es => es.forEach(e => {
-      popTimers.forEach(clearTimeout); popTimers = [];
-      if (e.isIntersecting) {
-        popTiles.forEach((t, k) => popTimers.push(setTimeout(() => { t.classList.add('in'); popTimers.push(setTimeout(() => glowPass(t), 350)); }, 200 + k * 380)));
-      } else {
-        popTiles.forEach(t => { t.classList.remove('in', 'flash'); t.style.transform = ''; });
+    function draw(ms) {
+      const c = ms / BEAT, n = Math.floor(c), t = c - n;
+      // orbit: icon k reaches the front exactly on beat k
+      let near = 0;
+      orbs.forEach((o, k) => {
+        const off = mod(c - k + N / 2, N) - N / 2, a = Math.PI / 2 + off / N * TAU, depth = (Math.sin(a) + 1) / 2, sc = (small ? .5 : .62) + depth * (small ? .34 : .42);
+        o.style.transform = 'translate3d(' + (W / 2 + RX * Math.cos(a)).toFixed(2) + 'px,' + (CY + RY * Math.sin(a)).toFixed(2) + 'px,0) scale(' + sc.toFixed(4) + ')';
+        o.style.zIndex = depth > .5 ? 8 : 2; o.style.opacity = (.42 + .58 * sm(depth * 1.5)).toFixed(3);
+        const on = sm((off + .1) / .22) * (1 - sm((off - .95) / .4));
+        ticks[k].style.opacity = on.toFixed(3); ticks[k].style.transform = 'scale(' + (.5 + on * .5).toFixed(3) + ')';
+        near = Math.max(near, sm(1 - Math.abs(off) / .55));
+      });
+      const lead = c / 2 * TAU, at = i => { const a = lead - i * .045; return [W / 2 + RX * .72 * Math.cos(a), CY + RY * .72 * Math.sin(a), Math.sin(a)]; };
+      for (let i = 0; i < TRAIL; i++) {
+        const p = at(i), q2 = at(i + 1), front = sm((p[2] + .12) / .24), al = Math.pow(1 - i / TRAIL, 1.6);
+        [1 - front, front].forEach((v, z) => { const l = trail[z][i]; l.setAttribute('x1', p[0].toFixed(2)); l.setAttribute('y1', p[1].toFixed(2)); l.setAttribute('x2', q2[0].toFixed(2)); l.setAttribute('y2', q2[1].toFixed(2)); l.style.opacity = (al * v * (z ? 1 : .6)).toFixed(3); });
       }
-    }), { threshold: .2 });
-    bentoObs.observe($('.bento'));
+      // task list: slides up one line as each icon is ticked off
+      const slide = sm(t / .34);
+      rows.forEach((r, i) => {
+        const id = n - mod(n - i, rows.length), pos = SHOW - (n - id) - slide;   // newest enters from below
+        if (r._id !== id) { r._id = id; const [g, x] = TASKS[mod(id, N)], d = new Date(Date.now() - (n - id) * 60000); r.children[0].textContent = g; r.children[0].className = 'g' + mod(id, 3); r.children[1].textContent = x; r.children[2].textContent = pad(d.getHours()) + ':' + pad(d.getMinutes()); }
+        r.style.transform = 'translate3d(0,' + (pos * RH).toFixed(2) + 'px,0)';
+        r.style.opacity = (cl(pos + 1) * cl(SHOW - pos)).toFixed(3);
+      });
+      // robot: floats, glances from side to side, glows as each task lands
+      const f = Math.sin(c * TAU / 2), g = Math.sin(c * TAU / 4);
+      bot.style.transform = 'translate3d(0,' + (f * -5).toFixed(2) + 'px,0) rotate(' + (g * 1.6).toFixed(2) + 'deg)'; shade.style.transform = 'scaleX(' + (1 - f * .06).toFixed(3) + ')';
+      glow.style.opacity = (.5 + near * .5).toFixed(3); glow.style.transform = 'scale(' + (1 + near * .06).toFixed(3) + ')'; ant.style.opacity = (.5 + near * .5).toFixed(3);
+      const bk = Math.abs(mod(c, 2) - 1.45), lid = bk < .04 ? .1 + .9 * bk / .04 : 1; eyes.forEach(e => e.style.transform = 'translateX(' + (g * 4).toFixed(2) + 'px) scaleY(' + lid.toFixed(2) + ')');
+    }
+    // the panel takes turns: jobs, then the numbers counting up, then the graph. The robot never leaves.
+    const panes = [...stage.querySelectorAll('.au-pane')], titles = [...stage.querySelectorAll('.au-titles b')], kp = [...stage.querySelectorAll('.au-kpis span')], rsR = $('#rsR'), rsDot = $('#rsDot'), rsTip = $('#rsTip');
+    const DATA = [2.5, 3.5, 4.5, 5, 6.5, 7.5, 8.5, 9.5, 10.5, 11.5, 13, 14.5], PX = DATA.map((v, k) => [k / 11 * 600, 132 - v / 16 * 120]);
+    let dl = 'M' + PX[0].join(' ');
+    for (let k = 0; k < 11; k++) { const a = PX[k - 1] || PX[k], b = PX[k], e = PX[k + 1], f = PX[k + 2] || e; dl += ' C' + [b[0] + (e[0] - a[0]) / 6, b[1] + (e[1] - a[1]) / 6, e[0] - (f[0] - b[0]) / 6, e[1] - (f[1] - b[1]) / 6, e[0], e[1]].map(v => v.toFixed(1)).join(' '); }
+    const rsLine = $('#rsLine'); rsLine.setAttribute('d', dl); $('#rsArea').setAttribute('d', dl + ' L600 140 L0 140 Z');
+    const LUT = [], LEN = rsLine.getTotalLength(); for (let k = 0; k <= 400; k++) { const q = rsLine.getPointAtLength(LEN * k / 400); LUT.push([q.x, q.y]); }
+    const yAt = x => { let k = 0; while (k < 399 && LUT[k + 1][0] < x) k++; const a = LUT[k], b = LUT[k + 1]; return a[1] + (b[1] - a[1]) * (b[0] === a[0] ? 0 : cl((x - a[0]) / (b[0] - a[0]))); };
+    function numbers(p) { kp[0].textContent = (42.5 * p).toFixed(1); kp[1].textContent = Math.round(1180 * p).toLocaleString('en-GB'); kp[2].textContent = Math.round(60 - 58 * p); kp[3].textContent = Math.round(100 * p); }
+    function graph(p) {
+      const x = p * 600, y = yAt(x), wk = p * 11, i0 = Math.min(10, Math.floor(wk));
+      rsR.setAttribute('width', x.toFixed(2)); rsDot.style.left = rsTip.style.left = (p * 100).toFixed(2) + '%'; rsDot.style.top = rsTip.style.top = (y / 1.4).toFixed(2) + '%';
+      rsTip.textContent = (DATA[i0] + (DATA[i0 + 1] - DATA[i0]) * (wk - i0)).toFixed(1) + ' hrs'; rsTip.style.transform = 'translate(' + (p < .5 ? 14 : 14 - (p - .5) * 2 * 28) + 'px,' + (-50 + 95 * sm((p - .3) / .4)).toFixed(1) + '%) translateX(' + (-100 * sm((p - .3) / .4)).toFixed(1) + '%)';
+    }
+    const LONG = [8400, 6800, 7600], lit = [1, 0, 0], vis = [1, 0, 0], grow = [0, 0, 0];
+    let step = 0, into = 0;
+    function show(dt) {
+      into += dt; if (!reduce && into >= LONG[step]) { into -= LONG[step]; step = (step + 1) % 3; }
+      const k = reduce ? 1 : cl(dt / 480), busy = vis.some((v, i) => i !== step && v > .35);
+      for (let i = 0; i < 3; i++) {
+        const g = i === step ? 1 : 0;
+        lit[i] = g ? Math.min(1, lit[i] + k) : Math.max(0, lit[i] - k);
+        if (!g) vis[i] = Math.max(0, vis[i] - k); else if (!busy || reduce) vis[i] = Math.min(1, vis[i] + k);
+        if (g && vis[i] > .3) grow[i] = reduce ? 1 : Math.min(1, grow[i] + dt / 3800); else if (vis[i] === 0) grow[i] = 0;
+        const v = sm(vis[i]), y = (1 - v) * (g ? 12 : -12);
+        panes[i].style.opacity = v.toFixed(3); panes[i].style.transform = 'translate3d(0,' + y.toFixed(2) + 'px,0)'; panes[i].style.visibility = v < .004 ? 'hidden' : 'visible';
+        titles[i].style.opacity = v.toFixed(3);
+        items[i].style.setProperty('--on', sm(lit[i]).toFixed(3));
+        if (g) bars[i].style.transform = 'scaleX(' + (reduce ? 1 : cl(into / LONG[i])).toFixed(4) + ')';
+      }
+      numbers(sm(grow[1])); graph(sm(grow[2]));
+    }
+    items.forEach((e, i) => e.firstElementChild.addEventListener('click', () => { if (i === step) return; step = i; into = 0; if (reduce) show(0); }));
+    let clock = BEAT * 24, last = 0, seen = false, raf = 0;
+    layout(); draw(clock); show(0);
+    if ('ResizeObserver' in window) new ResizeObserver(() => { layout(); draw(clock); }).observe(sky);
+    function frame(now) { const dt = Math.min(50, now - (last || now)); clock += dt; last = now; draw(clock); show(dt); raf = seen ? requestAnimationFrame(frame) : 0; }
+    if (reduce) { clock += BEAT * .5; draw(clock); }
+    else {
+      const go = on => { seen = on; if (on && !raf) { last = 0; raf = requestAnimationFrame(frame); } };
+      if ('IntersectionObserver' in window) new IntersectionObserver(es => go(es[es.length - 1].isIntersecting), { threshold: .1 }).observe(stage); else go(true);
+    }
   }
-
-  // ---------- Why: spotlight tiles ----------
-  $$('.tile').forEach(t => {
-    t.addEventListener('pointermove', e => {
-      const r = t.getBoundingClientRect(), x = e.clientX - r.left, y = e.clientY - r.top;
-      t.style.setProperty('--mx', x + 'px'); t.style.setProperty('--my', y + 'px');
-      if (!reduce && e.pointerType === 'mouse' && (!t.classList.contains('pop') || t.classList.contains('in'))) t.style.transform = 'perspective(900px) rotateX(' + ((.5 - y / r.height) * 6).toFixed(2) + 'deg) rotateY(' + ((x / r.width - .5) * 6).toFixed(2) + 'deg) translateY(-4px)';
-    });
-    t.addEventListener('pointerleave', () => { t.style.transform = ''; });
-  });
 
   // ---------- BoshUp!: cycle all three films ----------
   const vids = $$('#buVideos video'), vdots = $$('#vdots button');
@@ -1280,55 +1217,54 @@ footer a:hover{color:var(--gold-hi)}
     }), { threshold: .2 });
     vObs.observe($('#buVideos'));
   } else playV(0);
-  // ---------- Hero: one film, chapters follow the video's own clock ----------
+  // ---------- Hero: four scenes, each gliding softly over the last ----------
   {
-    const hv = $('#heroVideo'), chips = $$('#chapters li');
-    // Large screens: try the sharp 1080p film, but only if it is a real video; otherwise keep the 720p one
-    { const src = hv.querySelector('source'), sd = src.getAttribute('src');
-      if (src.dataset.hd && window.innerWidth > 1000 && window.innerWidth * (window.devicePixelRatio || 1) > 1500) {
-        const probe = document.createElement('video'); probe.muted = true; probe.preload = 'metadata'; probe.src = src.dataset.hd;
-        const ok = () => {
-          const good = probe.duration > 5; probe.removeAttribute('src'); probe.load();
-          if (!good) return;
-          const t = hv.currentTime; src.src = src.dataset.hd; hv.load();
-          hv.addEventListener('loadedmetadata', () => { try { hv.currentTime = t; } catch (e) {} const p = hv.play(); if (p && p.catch) p.catch(() => {}); }, { once: true });
-          const back = () => { src.src = sd; hv.load(); const p = hv.play(); if (p && p.catch) p.catch(() => {}); };
-          src.addEventListener('error', back, { once: true }); hv.addEventListener('error', back, { once: true });
-        };
-        probe.addEventListener('loadedmetadata', ok, { once: true });
-      }
-    }
-    // chapter start times (seconds) inside kaiteq-story.mp4, and whether the ops card shows
-    const CH = [
-      { c: 'listen', t: 0, cap: "He tells us what's slowing his business down." },
-      { c: 'design', t: 4.77, cap: 'We sketch the fix together, with his ideas in it.' },
-      { c: 'build', t: 6.8, cap: 'We build it, and he watches it come to life.' },
-      { c: 'celebrate', t: 11.97, cap: "It's live, it works, and the paperwork's gone." }
-    ];
-    let cur = -1;
-    function setChapter(i) {
-      if (i === cur) return; cur = i;
-      const end = i < CH.length - 1 ? CH[i + 1].t : (hv.duration || 17.5);
+    const hs = $$('.hero-media .hs'), hv = hs.map(h => h.querySelector('video')), chips = $$('#chapters li');
+    const GLIDE = 1500, EASE = 'cubic-bezier(.6,0,.16,1)';
+    const big = window.innerWidth > 1000 && window.innerWidth * (window.devicePixelRatio || 1) > 1500;
+    let cur = 0, busy = false;
+    const go = v => { const p = v.play(); if (p && p.catch) p.catch(() => {}); };
+    const load = i => {
+      const v = hv[i]; if (v.dataset.set) return; v.dataset.set = 1;
+      if (big) v.addEventListener('error', () => { v.src = v.dataset.sd; v.load(); if (i === cur && !reduce) go(v); }, { once: true });
+      v.preload = 'auto'; v.src = big ? v.dataset.hd : v.dataset.sd; v.load();
+    };
+    function chapter(i) {
+      const d = hv[i].duration || 4.2;
       chips.forEach((ch, k) => {
-        ch.classList.toggle('on', k === i);
-        ch.classList.toggle('done', k < i);
+        ch.classList.toggle('on', k === i); ch.classList.toggle('done', k < i);
         if (k === i) {
-          const left = Math.max(0.3, end - (hv.currentTime || CH[i].t));
-          ch.style.setProperty('--cd', (left * 1000) + 'ms');
+          ch.style.setProperty('--cd', Math.max(800, d * 1000 - GLIDE * .75) + 'ms');
           const b = ch.querySelector('span'); b.style.animation = 'none'; b.offsetWidth; b.style.animation = '';
         }
       });
     }
-    function sync() {
-      const t = hv.currentTime; let i = 0;
-      for (let k = 0; k < CH.length; k++) if (t >= CH[k].t) i = k;
-      setChapter(i);
+    function next() {
+      if (busy) return;
+      const n = (cur + 1) % hs.length, a = hs[cur], b = hs[n];
+      if (hv[n].readyState < 3) { load(n); return; } // not here yet: hold this scene, the check below tries again
+      busy = true; b.classList.add('in'); go(hv[n]); chapter(n);
+      const o = { duration: GLIDE, easing: EASE, fill: 'both' };
+      const an = [
+        b.animate([{ transform: 'translate3d(76.9231%,0,0)' }, { transform: 'translate3d(0,0,0)' }], o),
+        hv[n].animate([{ transform: 'translate3d(-84%,0,0)' }, { transform: 'translate3d(0,0,0)' }], o),
+        hv[cur].animate([{ transform: 'translate3d(0,0,0)' }, { transform: 'translate3d(-9%,0,0)' }], o)
+      ];
+      an[0].onfinish = () => {
+        b.classList.add('on'); b.classList.remove('in'); a.classList.remove('on');
+        an.forEach(x => x.cancel());
+        hv[cur].pause(); hv[cur].currentTime = 0;
+        cur = n; busy = false; load((n + 1) % hs.length);
+      };
     }
-    hv.addEventListener('timeupdate', sync);
-    hv.addEventListener('seeked', () => { cur = -1; sync(); });
-    hv.addEventListener('play', () => { cur = -1; sync(); });
-    if (reduce) { hv.removeAttribute('autoplay'); hv.loop = false; hv.pause(); setChapter(0); chips.forEach(c => c.classList.remove('on')); }
-    else { const p = hv.play(); if (p && p.catch) p.catch(() => {}); sync(); }
+    load(0);
+    if (!reduce) {
+      go(hv[0]); chapter(0);
+      hv[0].addEventListener('loadedmetadata', () => { if (cur === 0 && !busy) chapter(0); }, { once: true });
+      hv[0].addEventListener('playing', () => load(1), { once: true });
+      // the glide starts while the scene is still moving, so nothing freezes
+      setInterval(() => { const v = hv[cur]; if (!document.hidden && v.duration && v.duration - v.currentTime < GLIDE * .75 / 1000) next(); }, 80);
+    } else { hv[0].removeAttribute('autoplay'); hv[0].pause(); }
   }
 
   // ---------- Forms: Netlify in the background, email as a fallback ----------
